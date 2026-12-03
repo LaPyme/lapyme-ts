@@ -5,34 +5,36 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import {
-  ApiSharedObject1cf33bb430,
-  ApiSharedObject1cf33bb430$inboundSchema,
-} from "./api-shared-object1cf33bb430.js";
+  ApiSharedObjecta7b7d65784,
+  ApiSharedObjecta7b7d65784$inboundSchema,
+} from "./api-shared-objecta7b7d65784.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type ApiOrderDetailResponse = {
   requestId: string;
-  data: ApiSharedObject1cf33bb430;
+  data: ApiSharedObjecta7b7d65784;
 };
 
 /** @internal */
 export const ApiOrderDetailResponse$inboundSchema: z.ZodMiniType<
   ApiOrderDetailResponse,
   unknown
-> = z.pipe(
-  z.object({
-    request_id: types.string(),
-    data: ApiSharedObject1cf33bb430$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "request_id": "requestId",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      request_id: types.string(),
+      data: ApiSharedObjecta7b7d65784$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "request_id": "requestId",
+      });
+    }),
+  )
 );
 
 export function apiOrderDetailResponseFromJSON(
