@@ -1,9 +1,9 @@
-speakeasyVersion: 1.768.2
+speakeasyVersion: 1.813.1
 sources:
     La Pyme API:
         sourceNamespace: la-pyme-api
-        sourceRevisionDigest: sha256:c211d5f9c568755b056afc9711969fa4954001d0f4bcdfa212a7a1667e1f01ad
-        sourceBlobDigest: sha256:68d5f9a9389b0212b095636294029b1c77bb7e153298b0b10bd99d8b1ee9f2a4
+        sourceRevisionDigest: sha256:64c3127816d31abe197eb330aee7c8a8ac2724845c462571f76c5385cb9bf61f
+        sourceBlobDigest: sha256:dc9abe82c685bef2abe91bed7063b471bef2b3f353573ea2fc8568fa2a2f7482
         tags:
             - latest
             - 1.0.0
@@ -11,10 +11,10 @@ targets:
     lapyme:
         source: La Pyme API
         sourceNamespace: la-pyme-api
-        sourceRevisionDigest: sha256:c211d5f9c568755b056afc9711969fa4954001d0f4bcdfa212a7a1667e1f01ad
-        sourceBlobDigest: sha256:68d5f9a9389b0212b095636294029b1c77bb7e153298b0b10bd99d8b1ee9f2a4
+        sourceRevisionDigest: sha256:64c3127816d31abe197eb330aee7c8a8ac2724845c462571f76c5385cb9bf61f
+        sourceBlobDigest: sha256:dc9abe82c685bef2abe91bed7063b471bef2b3f353573ea2fc8568fa2a2f7482
         codeSamplesNamespace: la-pyme-api-typescript-code-samples
-        codeSamplesRevisionDigest: sha256:6b466832fcaf2346463dce95417d0bd34ae47a67ee5cb3a5ed020eeede8832b4
+        codeSamplesRevisionDigest: sha256:ac710c1cd833117df4f42570cfb560662efd02076abfb3d8b9b1ab26ee40f10d
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
