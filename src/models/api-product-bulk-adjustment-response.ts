@@ -5,15 +5,51 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import * as openEnums from "../types/enums.js";
+import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
+/**
+ * in_progress: the run has pending work. Counts cover the products adjusted so far. The rest continues in the background unless retry_required is true.
+ */
+export const ApiProductBulkAdjustmentResponseStatus = {
+  Completed: "completed",
+  InProgress: "in_progress",
+} as const;
+/**
+ * in_progress: the run has pending work. Counts cover the products adjusted so far. The rest continues in the background unless retry_required is true.
+ */
+export type ApiProductBulkAdjustmentResponseStatus = OpenEnum<
+  typeof ApiProductBulkAdjustmentResponseStatus
+>;
+
+export type SkippedByReason = {
+  compositePricing?: number | undefined;
+  zeroBaseForPercentage?: number | undefined;
+  negativeResult?: number | undefined;
+  unchanged?: number | undefined;
+  /**
+   * Products whose price, cost, currency, markup or tax changed while the adjustment ran. They were left as they were.
+   */
+  changedConcurrently?: number | undefined;
+};
+
 export type ProductBulkAdjustment = {
   object: "product_bulk_adjustment";
+  /**
+   * in_progress: the run has pending work. Counts cover the products adjusted so far. The rest continues in the background unless retry_required is true.
+   */
+  status: ApiProductBulkAdjustmentResponseStatus;
+  /**
+   * The run stopped after repeated failures. Resend the same request with its Idempotency-Key to apply the remaining items.
+   */
+  retryRequired?: true | undefined;
   updated: number;
   skipped: number;
+  skippedByReason: SkippedByReason;
 };
 
 export type ApiProductBulkAdjustmentResponseData = {
@@ -27,14 +63,68 @@ export type ApiProductBulkAdjustmentResponse = {
 };
 
 /** @internal */
+export const ApiProductBulkAdjustmentResponseStatus$inboundSchema:
+  z.ZodMiniType<ApiProductBulkAdjustmentResponseStatus, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      openEnums.inboundSchema(ApiProductBulkAdjustmentResponseStatus)
+    );
+
+/** @internal */
+export const SkippedByReason$inboundSchema: z.ZodMiniType<
+  SkippedByReason,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      composite_pricing: types.optional(types.number()),
+      zero_base_for_percentage: types.optional(types.number()),
+      negative_result: types.optional(types.number()),
+      unchanged: types.optional(types.number()),
+      changed_concurrently: types.optional(types.number()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "composite_pricing": "compositePricing",
+        "zero_base_for_percentage": "zeroBaseForPercentage",
+        "negative_result": "negativeResult",
+        "changed_concurrently": "changedConcurrently",
+      });
+    }),
+  )
+);
+
+export function skippedByReasonFromJSON(
+  jsonString: string,
+): SafeParseResult<SkippedByReason, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SkippedByReason$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SkippedByReason' from JSON`,
+  );
+}
+
+/** @internal */
 export const ProductBulkAdjustment$inboundSchema: z.ZodMiniType<
   ProductBulkAdjustment,
   unknown
-> = z.object({
-  object: types.literal("product_bulk_adjustment"),
-  updated: types.number(),
-  skipped: types.number(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      object: types.literal("product_bulk_adjustment"),
+      status: ApiProductBulkAdjustmentResponseStatus$inboundSchema,
+      retry_required: types.optional(types.literal(true)),
+      updated: types.number(),
+      skipped: types.number(),
+      skipped_by_reason: z.lazy(() => SkippedByReason$inboundSchema),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "retry_required": "retryRequired",
+        "skipped_by_reason": "skippedByReason",
+      });
+    }),
+  )
+);
 
 export function productBulkAdjustmentFromJSON(
   jsonString: string,
@@ -50,15 +140,19 @@ export function productBulkAdjustmentFromJSON(
 export const ApiProductBulkAdjustmentResponseData$inboundSchema: z.ZodMiniType<
   ApiProductBulkAdjustmentResponseData,
   unknown
-> = z.pipe(
-  z.object({
-    product_bulk_adjustment: z.lazy(() => ProductBulkAdjustment$inboundSchema),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "product_bulk_adjustment": "productBulkAdjustment",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      product_bulk_adjustment: z.lazy(() =>
+        ProductBulkAdjustment$inboundSchema
+      ),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "product_bulk_adjustment": "productBulkAdjustment",
+      });
+    }),
+  )
 );
 
 export function apiProductBulkAdjustmentResponseDataFromJSON(
@@ -76,17 +170,19 @@ export function apiProductBulkAdjustmentResponseDataFromJSON(
 export const ApiProductBulkAdjustmentResponse$inboundSchema: z.ZodMiniType<
   ApiProductBulkAdjustmentResponse,
   unknown
-> = z.pipe(
-  z.object({
-    request_id: types.string(),
-    data: z.lazy(() => ApiProductBulkAdjustmentResponseData$inboundSchema),
-    warnings: z.array(z.any()),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "request_id": "requestId",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      request_id: types.string(),
+      data: z.lazy(() => ApiProductBulkAdjustmentResponseData$inboundSchema),
+      warnings: z.array(z.any()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "request_id": "requestId",
+      });
+    }),
+  )
 );
 
 export function apiProductBulkAdjustmentResponseFromJSON(
