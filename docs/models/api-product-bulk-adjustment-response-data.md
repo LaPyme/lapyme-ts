@@ -8,8 +8,10 @@ import { ApiProductBulkAdjustmentResponseData } from "lapyme/models";
 let value: ApiProductBulkAdjustmentResponseData = {
   productBulkAdjustment: {
     object: "product_bulk_adjustment",
-    updated: 29183,
-    skipped: 415247,
+    status: "completed",
+    updated: 415247,
+    skipped: 157350,
+    skippedByReason: {},
   },
 };
 ```
