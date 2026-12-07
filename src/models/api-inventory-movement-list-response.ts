@@ -5,35 +5,48 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
+import {
+  ApiSharedEnum69007bb73f,
+  ApiSharedEnum69007bb73f$inboundSchema,
+} from "./api-shared-enum69007bb73f.js";
 import {
   ApiSharedEnum8d46e1ec20,
   ApiSharedEnum8d46e1ec20$inboundSchema,
 } from "./api-shared-enum8d46e1ec20.js";
 import {
-  ApiSharedEnumed1129741e,
-  ApiSharedEnumed1129741e$inboundSchema,
-} from "./api-shared-enumed1129741e.js";
+  ApiSharedObject04c94b5884,
+  ApiSharedObject04c94b5884$inboundSchema,
+} from "./api-shared-object04c94b5884.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type ApiInventoryMovementListResponseData = {
+  lots: Array<ApiSharedObject04c94b5884>;
   object: "inventory_movement";
   id: string;
+  productId: string;
+  sku: string | null;
+  productName: string | null;
   movementType: string;
   quantity: number;
-  balance: number;
+  balance: number | null;
+  warehouseBalance: number | null;
+  reservedBalance: number | null;
+  incomingBalance: number | null;
   quantityChange: number;
   reservedQuantityChange: number;
   incomingQuantityChange: number;
   reason: string | null;
   notes: string | null;
   createdAt: Date;
+  createdBy: string;
   createdByName: string | null;
   warehouseName: string | null;
   targetWarehouseName: string | null;
-  referenceType: ApiSharedEnumed1129741e | null;
+  otherWarehouseName: string | null;
+  referenceType: ApiSharedEnum69007bb73f | null;
   referenceId: string | null;
   referenceLabel: string | null;
 };
@@ -57,41 +70,59 @@ export type ApiInventoryMovementListResponse = {
 export const ApiInventoryMovementListResponseData$inboundSchema: z.ZodMiniType<
   ApiInventoryMovementListResponseData,
   unknown
-> = z.pipe(
-  z.object({
-    object: types.literal("inventory_movement"),
-    id: types.string(),
-    movement_type: types.string(),
-    quantity: types.number(),
-    balance: types.number(),
-    quantity_change: types.number(),
-    reserved_quantity_change: types.number(),
-    incoming_quantity_change: types.number(),
-    reason: types.nullable(types.string()),
-    notes: types.nullable(types.string()),
-    created_at: types.date(),
-    created_by_name: types.nullable(types.string()),
-    warehouse_name: types.nullable(types.string()),
-    target_warehouse_name: types.nullable(types.string()),
-    reference_type: types.nullable(ApiSharedEnumed1129741e$inboundSchema),
-    reference_id: types.nullable(types.string()),
-    reference_label: types.nullable(types.string()),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "movement_type": "movementType",
-      "quantity_change": "quantityChange",
-      "reserved_quantity_change": "reservedQuantityChange",
-      "incoming_quantity_change": "incomingQuantityChange",
-      "created_at": "createdAt",
-      "created_by_name": "createdByName",
-      "warehouse_name": "warehouseName",
-      "target_warehouse_name": "targetWarehouseName",
-      "reference_type": "referenceType",
-      "reference_id": "referenceId",
-      "reference_label": "referenceLabel",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      lots: z.array(ApiSharedObject04c94b5884$inboundSchema),
+      object: types.literal("inventory_movement"),
+      id: types.string(),
+      product_id: types.string(),
+      sku: types.nullable(types.string()),
+      product_name: types.nullable(types.string()),
+      movement_type: types.string(),
+      quantity: types.number(),
+      balance: types.nullable(types.number()),
+      warehouse_balance: types.nullable(types.number()),
+      reserved_balance: types.nullable(types.number()),
+      incoming_balance: types.nullable(types.number()),
+      quantity_change: types.number(),
+      reserved_quantity_change: types.number(),
+      incoming_quantity_change: types.number(),
+      reason: types.nullable(types.string()),
+      notes: types.nullable(types.string()),
+      created_at: types.date(),
+      created_by: types.string(),
+      created_by_name: types.nullable(types.string()),
+      warehouse_name: types.nullable(types.string()),
+      target_warehouse_name: types.nullable(types.string()),
+      other_warehouse_name: types.nullable(types.string()),
+      reference_type: types.nullable(ApiSharedEnum69007bb73f$inboundSchema),
+      reference_id: types.nullable(types.string()),
+      reference_label: types.nullable(types.string()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "product_id": "productId",
+        "product_name": "productName",
+        "movement_type": "movementType",
+        "warehouse_balance": "warehouseBalance",
+        "reserved_balance": "reservedBalance",
+        "incoming_balance": "incomingBalance",
+        "quantity_change": "quantityChange",
+        "reserved_quantity_change": "reservedQuantityChange",
+        "incoming_quantity_change": "incomingQuantityChange",
+        "created_at": "createdAt",
+        "created_by": "createdBy",
+        "created_by_name": "createdByName",
+        "warehouse_name": "warehouseName",
+        "target_warehouse_name": "targetWarehouseName",
+        "other_warehouse_name": "otherWarehouseName",
+        "reference_type": "referenceType",
+        "reference_id": "referenceId",
+        "reference_label": "referenceLabel",
+      });
+    }),
+  )
 );
 
 export function apiInventoryMovementListResponseDataFromJSON(
@@ -109,24 +140,26 @@ export function apiInventoryMovementListResponseDataFromJSON(
 export const ApiInventoryMovementListResponse$inboundSchema: z.ZodMiniType<
   ApiInventoryMovementListResponse,
   unknown
-> = z.pipe(
-  z.object({
-    request_id: types.string(),
-    data: z.array(
-      z.lazy(() => ApiInventoryMovementListResponseData$inboundSchema),
-    ),
-    has_more: types.boolean(),
-    next_cursor: types.nullable(types.string()),
-    object: ApiSharedEnum8d46e1ec20$inboundSchema,
-    url: types.string(),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "request_id": "requestId",
-      "has_more": "hasMore",
-      "next_cursor": "nextCursor",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      request_id: types.string(),
+      data: z.array(
+        z.lazy(() => ApiInventoryMovementListResponseData$inboundSchema),
+      ),
+      has_more: types.boolean(),
+      next_cursor: types.nullable(types.string()),
+      object: ApiSharedEnum8d46e1ec20$inboundSchema,
+      url: types.string(),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "request_id": "requestId",
+        "has_more": "hasMore",
+        "next_cursor": "nextCursor",
+      });
+    }),
+  )
 );
 
 export function apiInventoryMovementListResponseFromJSON(
