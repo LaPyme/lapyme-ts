@@ -31,10 +31,10 @@ export class Inventory extends ClientSDK {
    * Listar movimientos de inventario
    *
    * @remarks
-   * Lista el historial de movimientos de inventario del producto, opcionalmente filtrado por depósito.
+   * Lista movimientos de inventario del producto o de toda la organización. Para auditar stock, omití product_id y usá movement_type, created_from y created_to. Sin product_id, los movimientos se ordenan del más reciente al más antiguo y los saldos acumulados son null.
    */
   async listInventoryMovements(
-    request: operations.ListApiInventoryMovementsRequest,
+    request?: operations.ListApiInventoryMovementsRequest | undefined,
     options?: RequestOptions,
   ): Promise<operations.ListApiInventoryMovementsResponse> {
     return unwrapAsync(inventoryListInventoryMovements(
