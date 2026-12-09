@@ -5,20 +5,55 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
 import * as models from "../index.js";
 
+export const MovementType = {
+  Purchase: "purchase",
+  Sale: "sale",
+  Adjustment: "adjustment",
+  TransferIn: "transfer_in",
+  TransferOut: "transfer_out",
+  InitialStock: "initial_stock",
+  Return: "return",
+  Damage: "damage",
+  Theft: "theft",
+  Recount: "recount",
+  Assembly: "assembly",
+  Disassembly: "disassembly",
+  Other: "other",
+  Reserve: "reserve",
+  Release: "release",
+  Fulfill: "fulfill",
+  CsvImport: "csv_import",
+  LotAssignment: "lot_assignment",
+} as const;
+export type MovementType = ClosedEnum<typeof MovementType>;
+
 export type ListApiInventoryMovementsRequest = {
   /**
-   * ID de producto o variante
+   * ID de la variante (SKU). Omitilo para consultar toda la organización.
    */
-  productId: string;
+  productId?: string | undefined;
   /**
    * Filtra por depósito
    */
   warehouseId?: string | undefined;
+  /**
+   * Uno o más tipos de movimiento. Podés repetir el parámetro o separar los valores con comas.
+   */
+  movementType?: Array<MovementType> | undefined;
+  /**
+   * Fecha inicial inclusive (YYYY-MM-DD, hora de Argentina).
+   */
+  createdFrom?: Date | undefined;
+  /**
+   * Fecha final inclusive (YYYY-MM-DD, hora de Argentina).
+   */
+  createdTo?: Date | undefined;
   /**
    * Valor de next_cursor recibido en la respuesta anterior
    */
@@ -35,9 +70,16 @@ export type ListApiInventoryMovementsResponse = {
 };
 
 /** @internal */
+export const MovementType$outboundSchema: z.ZodMiniEnum<typeof MovementType> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(MovementType));
+
+/** @internal */
 export type ListApiInventoryMovementsRequest$Outbound = {
-  product_id: string;
+  product_id?: string | undefined;
   warehouse_id?: string | undefined;
+  movement_type?: Array<string> | undefined;
+  created_from?: string | undefined;
+  created_to?: string | undefined;
   cursor?: string | undefined;
   limit: number;
 };
@@ -46,19 +88,33 @@ export type ListApiInventoryMovementsRequest$Outbound = {
 export const ListApiInventoryMovementsRequest$outboundSchema: z.ZodMiniType<
   ListApiInventoryMovementsRequest$Outbound,
   ListApiInventoryMovementsRequest
-> = z.pipe(
-  z.object({
-    productId: z.string(),
-    warehouseId: z.optional(z.string()),
-    cursor: z.optional(z.string()),
-    limit: z._default(z.int(), 50),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      productId: "product_id",
-      warehouseId: "warehouse_id",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      productId: z.optional(z.string()),
+      warehouseId: z.optional(z.string()),
+      movementType: z.optional(z.array(MovementType$outboundSchema)),
+      createdFrom: z.optional(z.pipe(
+        z.date(),
+        z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+      )),
+      createdTo: z.optional(z.pipe(
+        z.date(),
+        z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+      )),
+      cursor: z.optional(z.string()),
+      limit: z._default(z.int(), 50),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        productId: "product_id",
+        warehouseId: "warehouse_id",
+        movementType: "movement_type",
+        createdFrom: "created_from",
+        createdTo: "created_to",
+      });
+    }),
+  )
 );
 
 export function listApiInventoryMovementsRequestToJSON(
@@ -75,17 +131,19 @@ export function listApiInventoryMovementsRequestToJSON(
 export const ListApiInventoryMovementsResponse$inboundSchema: z.ZodMiniType<
   ListApiInventoryMovementsResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Headers: z._default(z.record(z.string(), z.array(z.string())), {}),
-    Result: models.ApiInventoryMovementListResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Headers": "headers",
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Headers: z._default(z.record(z.string(), z.array(z.string())), {}),
+      Result: models.ApiInventoryMovementListResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Headers": "headers",
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function listApiInventoryMovementsResponseFromJSON(
