@@ -5,13 +5,31 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
+import {
+  ApiSharedObject2a1917c231,
+  ApiSharedObject2a1917c231$Outbound,
+  ApiSharedObject2a1917c231$outboundSchema,
+} from "./api-shared-object2a1917c231.js";
+import {
+  ApiSharedObjectc6363abf0e,
+  ApiSharedObjectc6363abf0e$Outbound,
+  ApiSharedObjectc6363abf0e$outboundSchema,
+} from "./api-shared-objectc6363abf0e.js";
+import {
+  ApiSharedObjectc645f0beb6,
+  ApiSharedObjectc645f0beb6$Outbound,
+  ApiSharedObjectc645f0beb6$outboundSchema,
+} from "./api-shared-objectc645f0beb6.js";
 
-export const Mode = {
+export const ApiStockMovementRequestMode = {
   Delta: "delta",
   Replace: "replace",
 } as const;
-export type Mode = ClosedEnum<typeof Mode>;
+export type ApiStockMovementRequestMode = ClosedEnum<
+  typeof ApiStockMovementRequestMode
+>;
 
 export const Direction = {
   Inbound: "inbound",
@@ -19,49 +37,129 @@ export const Direction = {
 } as const;
 export type Direction = ClosedEnum<typeof Direction>;
 
-export type ApiStockMovementRequestItem = {
+export type ComponentLotTarget = {
   productId: string;
+  lotTargets: Array<ApiSharedObjectc6363abf0e>;
+};
+
+export type ApiStockMovementRequestItem = {
+  /**
+   * Select an inventory number by code or lot_id. Serial quantity is one. Unavailable outbound codes return line warnings.
+   */
+  lots?: Array<ApiSharedObject2a1917c231> | undefined;
+  componentLots?: Array<ApiSharedObjectc645f0beb6> | undefined;
+  lotTargets?: Array<ApiSharedObjectc6363abf0e> | undefined;
+  componentLotTargets?: Array<ComponentLotTarget> | undefined;
+  productId: string;
+  /**
+   * Debe ser mayor a cero para movimientos delta. Las correcciones por reemplazo aceptan cualquier cantidad final finita, incluidos valores negativos.
+   */
   quantity: number;
+  /**
+   * Solo para mode replace: stock disponible que observaste para este producto o combo en el depósito. Si cambió, el movimiento completo devuelve STATE_CONFLICT (409). No se acepta en mode delta.
+   */
+  expectedQuantity?: number | undefined;
 };
 
 export type ApiStockMovementRequest = {
   warehouseId: string;
-  mode: Mode;
+  mode: ApiStockMovementRequestMode;
   direction?: Direction | undefined;
-  operationDate: Date;
+  /**
+   * Fecha ISO (YYYY-MM-DD) u hora ISO 8601 completa.
+   */
+  operationDate: string;
   reason: string;
   notes?: string | undefined;
   items: Array<ApiStockMovementRequestItem>;
+  /**
+   * Only once the user confirms a near-duplicate 409: its metadata.confirmation.
+   */
+  confirmNearDuplicate?: string | undefined;
 };
 
 /** @internal */
-export const Mode$outboundSchema: z.ZodMiniEnum<typeof Mode> = z.enum(Mode);
+export const ApiStockMovementRequestMode$outboundSchema: z.ZodMiniEnum<
+  typeof ApiStockMovementRequestMode
+> = /* @__PURE__ */ lazySchema$(() => z.enum(ApiStockMovementRequestMode));
 
 /** @internal */
-export const Direction$outboundSchema: z.ZodMiniEnum<typeof Direction> = z.enum(
-  Direction,
+export const Direction$outboundSchema: z.ZodMiniEnum<typeof Direction> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(Direction));
+
+/** @internal */
+export type ComponentLotTarget$Outbound = {
+  product_id: string;
+  lot_targets: Array<ApiSharedObjectc6363abf0e$Outbound>;
+};
+
+/** @internal */
+export const ComponentLotTarget$outboundSchema: z.ZodMiniType<
+  ComponentLotTarget$Outbound,
+  ComponentLotTarget
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      productId: z.string(),
+      lotTargets: z.array(ApiSharedObjectc6363abf0e$outboundSchema),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        productId: "product_id",
+        lotTargets: "lot_targets",
+      });
+    }),
+  )
 );
+
+export function componentLotTargetToJSON(
+  componentLotTarget: ComponentLotTarget,
+): string {
+  return JSON.stringify(
+    ComponentLotTarget$outboundSchema.parse(componentLotTarget),
+  );
+}
 
 /** @internal */
 export type ApiStockMovementRequestItem$Outbound = {
+  lots?: Array<ApiSharedObject2a1917c231$Outbound> | undefined;
+  component_lots?: Array<ApiSharedObjectc645f0beb6$Outbound> | undefined;
+  lot_targets?: Array<ApiSharedObjectc6363abf0e$Outbound> | undefined;
+  component_lot_targets?: Array<ComponentLotTarget$Outbound> | undefined;
   product_id: string;
   quantity: number;
+  expected_quantity?: number | undefined;
 };
 
 /** @internal */
 export const ApiStockMovementRequestItem$outboundSchema: z.ZodMiniType<
   ApiStockMovementRequestItem$Outbound,
   ApiStockMovementRequestItem
-> = z.pipe(
-  z.object({
-    productId: z.string(),
-    quantity: z.number(),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      productId: "product_id",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      lots: z.optional(z.array(ApiSharedObject2a1917c231$outboundSchema)),
+      componentLots: z.optional(
+        z.array(ApiSharedObjectc645f0beb6$outboundSchema),
+      ),
+      lotTargets: z.optional(z.array(ApiSharedObjectc6363abf0e$outboundSchema)),
+      componentLotTargets: z.optional(
+        z.array(z.lazy(() => ComponentLotTarget$outboundSchema)),
+      ),
+      productId: z.string(),
+      quantity: z.number(),
+      expectedQuantity: z.optional(z.number()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        componentLots: "component_lots",
+        lotTargets: "lot_targets",
+        componentLotTargets: "component_lot_targets",
+        productId: "product_id",
+        expectedQuantity: "expected_quantity",
+      });
+    }),
+  )
 );
 
 export function apiStockMovementRequestItemToJSON(
@@ -83,28 +181,33 @@ export type ApiStockMovementRequest$Outbound = {
   reason: string;
   notes?: string | undefined;
   items: Array<ApiStockMovementRequestItem$Outbound>;
+  confirm_near_duplicate?: string | undefined;
 };
 
 /** @internal */
 export const ApiStockMovementRequest$outboundSchema: z.ZodMiniType<
   ApiStockMovementRequest$Outbound,
   ApiStockMovementRequest
-> = z.pipe(
-  z.object({
-    warehouseId: z.string(),
-    mode: Mode$outboundSchema,
-    direction: z.optional(Direction$outboundSchema),
-    operationDate: z.pipe(z.date(), z.transform(v => v.toISOString())),
-    reason: z.string(),
-    notes: z.optional(z.string()),
-    items: z.array(z.lazy(() => ApiStockMovementRequestItem$outboundSchema)),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      warehouseId: "warehouse_id",
-      operationDate: "operation_date",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      warehouseId: z.string(),
+      mode: ApiStockMovementRequestMode$outboundSchema,
+      direction: z.optional(Direction$outboundSchema),
+      operationDate: z.string(),
+      reason: z.string(),
+      notes: z.optional(z.string()),
+      items: z.array(z.lazy(() => ApiStockMovementRequestItem$outboundSchema)),
+      confirmNearDuplicate: z.optional(z.string()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        warehouseId: "warehouse_id",
+        operationDate: "operation_date",
+        confirmNearDuplicate: "confirm_near_duplicate",
+      });
+    }),
+  )
 );
 
 export function apiStockMovementRequestToJSON(
