@@ -12,6 +12,7 @@ let value: GetApiProductByIdRequest = {
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `productId`        | *string*           | :heavy_check_mark: | ID del producto    |
+| Field                                                                         | Type                                                                          | Required                                                                      | Description                                                                   |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `productId`                                                                   | *string*                                                                      | :heavy_check_mark:                                                            | ID del producto                                                               |
+| `include`                                                                     | [models.ApiSharedEnum74489fa41e](../../models/api-shared-enum74489fa41e.md)[] | :heavy_minus_sign:                                                            | Usá metafields para leer los valores tipados del producto y de la variante.   |

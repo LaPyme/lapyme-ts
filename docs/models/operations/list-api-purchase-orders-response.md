@@ -6,7 +6,15 @@
 import { ListApiPurchaseOrdersResponse } from "lapyme/models/operations";
 
 let value: ListApiPurchaseOrdersResponse = {
-  headers: {},
+  headers: {
+    "key": [
+      "<value 1>",
+      "<value 2>",
+    ],
+    "key1": [
+      "<value 1>",
+    ],
+  },
   result: {
     requestId: "<id>",
     data: [
@@ -19,15 +27,17 @@ let value: ListApiPurchaseOrdersResponse = {
         orderDate: new Date("2024-07-01"),
         expectedDate: null,
         currency: "Trinidad and Tobago Dollar",
+        locationId: "f4e712e3-5eee-48c0-94d7-da0d0822a24a",
         supplier: {
-          id: "f4e712e3-5eee-48c0-94d7-da0d0822a24a",
+          id: "73701df9-cc25-4f39-89d3-0ecc1c8cf71d",
           name: "<value>",
         },
         warehouse: {
-          id: "1d81895d-9d7f-44ea-9636-e0e6181dee4f",
+          id: "5a5a230f-54b7-4c50-a54e-0c81569cfd6d",
           name: "<value>",
         },
-        createdAt: new Date("2025-06-11T02:30:36.517Z"),
+        createdAt: new Date("2025-08-30T18:46:30.151Z"),
+        tags: [],
       },
     ],
   },

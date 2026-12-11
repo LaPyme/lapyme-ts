@@ -32,11 +32,11 @@ import { Result } from "../types/fp.js";
  * Listar movimientos de inventario
  *
  * @remarks
- * Lista el historial de movimientos de inventario del producto, opcionalmente filtrado por depósito.
+ * Lista movimientos de inventario del producto o de toda la organización. Para auditar stock, omití product_id y usá movement_type, created_from y created_to. Sin product_id, los movimientos se ordenan del más reciente al más antiguo y los saldos acumulados son null.
  */
 export function inventoryListInventoryMovements(
   client: LapymeCore,
-  request: operations.ListApiInventoryMovementsRequest,
+  request?: operations.ListApiInventoryMovementsRequest | undefined,
   options?: RequestOptions,
 ): APIPromise<
   Result<
@@ -61,7 +61,7 @@ export function inventoryListInventoryMovements(
 
 async function $do(
   client: LapymeCore,
-  request: operations.ListApiInventoryMovementsRequest,
+  request?: operations.ListApiInventoryMovementsRequest | undefined,
   options?: RequestOptions,
 ): Promise<
   [
@@ -84,7 +84,7 @@ async function $do(
     request,
     (value) =>
       z.parse(
-        operations.ListApiInventoryMovementsRequest$outboundSchema,
+        z.optional(operations.ListApiInventoryMovementsRequest$outboundSchema),
         value,
       ),
     "Input validation failed",
@@ -98,10 +98,13 @@ async function $do(
   const path = pathToFunc("/api/v1/inventory/movements")();
 
   const query = encodeFormQuery({
-    "cursor": payload.cursor,
-    "limit": payload.limit,
-    "product_id": payload.product_id,
-    "warehouse_id": payload.warehouse_id,
+    "created_from": payload?.created_from,
+    "created_to": payload?.created_to,
+    "cursor": payload?.cursor,
+    "limit": payload?.limit,
+    "movement_type": payload?.movement_type,
+    "product_id": payload?.product_id,
+    "warehouse_id": payload?.warehouse_id,
   });
 
   const headers = new Headers(compactMap({
@@ -187,6 +190,7 @@ async function $do(
     M.jsonErr([400, 401, 403], errors.ApiErrorEnvelope$inboundSchema),
     M.jsonErr(429, errors.ApiErrorEnvelope$inboundSchema, { hdrs: true }),
     M.jsonErr(500, errors.ApiErrorEnvelope$inboundSchema),
+    M.jsonErr(503, errors.ApiErrorEnvelope$inboundSchema, { hdrs: true }),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });
