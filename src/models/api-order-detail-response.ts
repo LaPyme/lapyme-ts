@@ -5,34 +5,223 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import {
-  ApiSharedObject1cf33bb430,
-  ApiSharedObject1cf33bb430$inboundSchema,
-} from "./api-shared-object1cf33bb430.js";
+  ApiSharedEnum2f67ddf0e8,
+  ApiSharedEnum2f67ddf0e8$inboundSchema,
+} from "./api-shared-enum2f67ddf0e8.js";
+import {
+  ApiSharedEnum4ac9200c4a,
+  ApiSharedEnum4ac9200c4a$inboundSchema,
+} from "./api-shared-enum4ac9200c4a.js";
+import {
+  ApiSharedEnumb49e56b125,
+  ApiSharedEnumb49e56b125$inboundSchema,
+} from "./api-shared-enumb49e56b125.js";
+import {
+  ApiSharedEnumffb4886f2b,
+  ApiSharedEnumffb4886f2b$inboundSchema,
+} from "./api-shared-enumffb4886f2b.js";
+import {
+  ApiSharedObject623d3b0eb0,
+  ApiSharedObject623d3b0eb0$inboundSchema,
+} from "./api-shared-object623d3b0eb0.js";
+import {
+  ApiSharedObject6e2450633e,
+  ApiSharedObject6e2450633e$inboundSchema,
+} from "./api-shared-object6e2450633e.js";
+import {
+  ApiSharedObject8aeeceaf0f,
+  ApiSharedObject8aeeceaf0f$inboundSchema,
+} from "./api-shared-object8aeeceaf0f.js";
+import {
+  ApiSharedObjectb74541d41a,
+  ApiSharedObjectb74541d41a$inboundSchema,
+} from "./api-shared-objectb74541d41a.js";
+import {
+  ApiSharedObjectc8647a846a,
+  ApiSharedObjectc8647a846a$inboundSchema,
+} from "./api-shared-objectc8647a846a.js";
+import {
+  ApiSharedObjectd4414f57ad,
+  ApiSharedObjectd4414f57ad$inboundSchema,
+} from "./api-shared-objectd4414f57ad.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
+
+export type ApiOrderDetailResponseData = {
+  object: "order";
+  id: string;
+  orderNumber: string;
+  rawOrderNumber: number;
+  /**
+   * Referencia externa enviada al crear el pedido, o null. No cambia el número de La Pyme ni vincula una integración.
+   */
+  externalOrderReference: string | null;
+  orderDate: Date;
+  customerId: string;
+  customerName: string;
+  customerTaxId: string | null;
+  /**
+   * Sucursal del cliente del comprobante, o null si no tiene.
+   */
+  customerLocationId: string | null;
+  /**
+   * Nombre de la sucursal del cliente. Puede estar archivada; los datos completos están en GET /api/v1/customers/{customer_id}/locations/{location_id}.
+   */
+  customerLocation: ApiSharedObject8aeeceaf0f | null;
+  itemsCount: number;
+  totalUnits: number;
+  /**
+   * Descuento global aplicado, en centavos.
+   */
+  discountAmount: number;
+  /**
+   * Porcentaje del descuento global tal como se cargó. null si el descuento es un importe fijo o no hay descuento.
+   */
+  discountPercentage: number | null;
+  subtotal: number;
+  taxAmount: number;
+  total: number;
+  currency: ApiSharedEnumffb4886f2b;
+  orderStatus: ApiSharedEnum4ac9200c4a;
+  preparationStatus: ApiSharedEnumb49e56b125;
+  invoicingStatus: ApiSharedEnum2f67ddf0e8;
+  notes: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+  createdByName: string;
+  /**
+   * ID de usuario devuelto por GET /api/v1/members. Vendedor del pedido. En pedidos guardados antes de que existiera el campo, es quien lo creó.
+   */
+  salespersonId: string;
+  salespersonName: string;
+  createdBy: string;
+  /**
+   * Comprobante del pedido. 90 es un Comprobante X: los renglones sin tax_rate_id van al 0% y el precio de lista es el final. null es una Factura, cuya letra se elige al facturar; sus renglones llevan el IVA del producto.
+   */
+  voucherType: 90 | null;
+  lineItems: Array<ApiSharedObjectb74541d41a>;
+  activeWarehouses: Array<ApiSharedObject6e2450633e>;
+  pendingPreparationWarehouseId: string | null;
+  preparationGroups: Array<ApiSharedObjectc8647a846a>;
+  preparations: Array<ApiSharedObject623d3b0eb0>;
+  invoices: Array<ApiSharedObjectd4414f57ad>;
+};
 
 export type ApiOrderDetailResponse = {
   requestId: string;
-  data: ApiSharedObject1cf33bb430;
+  data: ApiOrderDetailResponseData;
 };
+
+/** @internal */
+export const ApiOrderDetailResponseData$inboundSchema: z.ZodMiniType<
+  ApiOrderDetailResponseData,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      object: types.literal("order"),
+      id: types.string(),
+      order_number: types.string(),
+      raw_order_number: types.number(),
+      external_order_reference: types.nullable(types.string()),
+      order_date: types.date(),
+      customer_id: types.string(),
+      customer_name: types.string(),
+      customer_tax_id: types.nullable(types.string()),
+      customer_location_id: types.nullable(types.string()),
+      customer_location: types.nullable(
+        ApiSharedObject8aeeceaf0f$inboundSchema,
+      ),
+      items_count: types.number(),
+      total_units: types.number(),
+      discount_amount: types.number(),
+      discount_percentage: types.nullable(types.number()),
+      subtotal: types.number(),
+      tax_amount: types.number(),
+      total: types.number(),
+      currency: ApiSharedEnumffb4886f2b$inboundSchema,
+      order_status: ApiSharedEnum4ac9200c4a$inboundSchema,
+      preparation_status: ApiSharedEnumb49e56b125$inboundSchema,
+      invoicing_status: ApiSharedEnum2f67ddf0e8$inboundSchema,
+      notes: types.nullable(types.string()),
+      created_at: types.date(),
+      updated_at: types.date(),
+      created_by_name: types.string(),
+      salesperson_id: types.string(),
+      salesperson_name: types.string(),
+      created_by: types.string(),
+      voucher_type: types.nullable(types.literal(90)),
+      line_items: z.array(ApiSharedObjectb74541d41a$inboundSchema),
+      active_warehouses: z.array(ApiSharedObject6e2450633e$inboundSchema),
+      pending_preparation_warehouse_id: types.nullable(types.string()),
+      preparation_groups: z.array(ApiSharedObjectc8647a846a$inboundSchema),
+      preparations: z.array(ApiSharedObject623d3b0eb0$inboundSchema),
+      invoices: z.array(ApiSharedObjectd4414f57ad$inboundSchema),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "order_number": "orderNumber",
+        "raw_order_number": "rawOrderNumber",
+        "external_order_reference": "externalOrderReference",
+        "order_date": "orderDate",
+        "customer_id": "customerId",
+        "customer_name": "customerName",
+        "customer_tax_id": "customerTaxId",
+        "customer_location_id": "customerLocationId",
+        "customer_location": "customerLocation",
+        "items_count": "itemsCount",
+        "total_units": "totalUnits",
+        "discount_amount": "discountAmount",
+        "discount_percentage": "discountPercentage",
+        "tax_amount": "taxAmount",
+        "order_status": "orderStatus",
+        "preparation_status": "preparationStatus",
+        "invoicing_status": "invoicingStatus",
+        "created_at": "createdAt",
+        "updated_at": "updatedAt",
+        "created_by_name": "createdByName",
+        "salesperson_id": "salespersonId",
+        "salesperson_name": "salespersonName",
+        "created_by": "createdBy",
+        "voucher_type": "voucherType",
+        "line_items": "lineItems",
+        "active_warehouses": "activeWarehouses",
+        "pending_preparation_warehouse_id": "pendingPreparationWarehouseId",
+        "preparation_groups": "preparationGroups",
+      });
+    }),
+  )
+);
+
+export function apiOrderDetailResponseDataFromJSON(
+  jsonString: string,
+): SafeParseResult<ApiOrderDetailResponseData, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ApiOrderDetailResponseData$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ApiOrderDetailResponseData' from JSON`,
+  );
+}
 
 /** @internal */
 export const ApiOrderDetailResponse$inboundSchema: z.ZodMiniType<
   ApiOrderDetailResponse,
   unknown
-> = z.pipe(
-  z.object({
-    request_id: types.string(),
-    data: ApiSharedObject1cf33bb430$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "request_id": "requestId",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      request_id: types.string(),
+      data: z.lazy(() => ApiOrderDetailResponseData$inboundSchema),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "request_id": "requestId",
+      });
+    }),
+  )
 );
 
 export function apiOrderDetailResponseFromJSON(

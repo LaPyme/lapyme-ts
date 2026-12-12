@@ -5,19 +5,77 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
+import { ClosedEnum } from "../types/enums.js";
+import {
+  ApiSharedObject601104d793,
+  ApiSharedObject601104d793$Outbound,
+  ApiSharedObject601104d793$outboundSchema,
+} from "./api-shared-object601104d793.js";
 
 export type ApiOrderInvoiceRequestLine = {
   orderLineId: string;
   quantityToInvoice: number;
 };
 
+export const ApiOrderInvoiceRequestKind = {
+  Goods: "goods",
+  Services: "services",
+  Other: "other",
+} as const;
+export type ApiOrderInvoiceRequestKind = ClosedEnum<
+  typeof ApiOrderInvoiceRequestKind
+>;
+
+export type Permit = {
+  id: string;
+  destination: number;
+};
+
+export const Language = {
+  Es: "es",
+  En: "en",
+  Pt: "pt",
+} as const;
+export type Language = ClosedEnum<typeof Language>;
+
+export type LineUnit = {
+  orderLineId: string;
+  unit: number;
+};
+
+/**
+ * Datos de exportación. Obligatorio para una Factura E (`voucher_type` 19) y no permitido para otros comprobantes. `line_units` indica la unidad de medida de ARCA por renglón facturado (`order_line_id`); los renglones sin unidad usan 7 (unidades).
+ */
+export type ExportDetails = {
+  version?: 1 | undefined;
+  kind: ApiOrderInvoiceRequestKind;
+  incoterms?: string | undefined;
+  incotermsDetail?: string | undefined;
+  permits?: Array<Permit> | undefined;
+  paymentDate?: Date | undefined;
+  paymentTerms: string;
+  language?: Language | undefined;
+  paidInForeignCurrency?: boolean | undefined;
+  lineUnits?: Array<LineUnit> | undefined;
+};
+
 export type ApiOrderInvoiceRequest = {
+  metafields?: Array<ApiSharedObject601104d793> | undefined;
   voucherType: number;
   pointOfSaleId: string;
   invoiceDate: Date;
   dueDate?: Date | undefined;
   notes?: string | undefined;
   lines: Array<ApiOrderInvoiceRequestLine>;
+  /**
+   * Datos de exportación. Obligatorio para una Factura E (`voucher_type` 19) y no permitido para otros comprobantes. `line_units` indica la unidad de medida de ARCA por renglón facturado (`order_line_id`); los renglones sin unidad usan 7 (unidades).
+   */
+  exportDetails?: ExportDetails | undefined;
+  /**
+   * Only once the user confirms a near-duplicate 409: its metadata.confirmation.
+   */
+  confirmNearDuplicate?: string | undefined;
 };
 
 /** @internal */
@@ -30,17 +88,19 @@ export type ApiOrderInvoiceRequestLine$Outbound = {
 export const ApiOrderInvoiceRequestLine$outboundSchema: z.ZodMiniType<
   ApiOrderInvoiceRequestLine$Outbound,
   ApiOrderInvoiceRequestLine
-> = z.pipe(
-  z.object({
-    orderLineId: z.string(),
-    quantityToInvoice: z.int(),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      orderLineId: "order_line_id",
-      quantityToInvoice: "quantity_to_invoice",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      orderLineId: z.string(),
+      quantityToInvoice: z.number(),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        orderLineId: "order_line_id",
+        quantityToInvoice: "quantity_to_invoice",
+      });
+    }),
+  )
 );
 
 export function apiOrderInvoiceRequestLineToJSON(
@@ -52,44 +112,161 @@ export function apiOrderInvoiceRequestLineToJSON(
 }
 
 /** @internal */
+export const ApiOrderInvoiceRequestKind$outboundSchema: z.ZodMiniEnum<
+  typeof ApiOrderInvoiceRequestKind
+> = /* @__PURE__ */ lazySchema$(() => z.enum(ApiOrderInvoiceRequestKind));
+
+/** @internal */
+export type Permit$Outbound = {
+  id: string;
+  destination: number;
+};
+
+/** @internal */
+export const Permit$outboundSchema: z.ZodMiniType<Permit$Outbound, Permit> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.string(),
+      destination: z.int(),
+    })
+  );
+
+export function permitToJSON(permit: Permit): string {
+  return JSON.stringify(Permit$outboundSchema.parse(permit));
+}
+
+/** @internal */
+export const Language$outboundSchema: z.ZodMiniEnum<typeof Language> =
+  /* @__PURE__ */ lazySchema$(() => z.enum(Language));
+
+/** @internal */
+export type LineUnit$Outbound = {
+  order_line_id: string;
+  unit: number;
+};
+
+/** @internal */
+export const LineUnit$outboundSchema: z.ZodMiniType<
+  LineUnit$Outbound,
+  LineUnit
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      orderLineId: z.string(),
+      unit: z.int(),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        orderLineId: "order_line_id",
+      });
+    }),
+  )
+);
+
+export function lineUnitToJSON(lineUnit: LineUnit): string {
+  return JSON.stringify(LineUnit$outboundSchema.parse(lineUnit));
+}
+
+/** @internal */
+export type ExportDetails$Outbound = {
+  version: 1;
+  kind: string;
+  incoterms?: string | undefined;
+  incoterms_detail?: string | undefined;
+  permits?: Array<Permit$Outbound> | undefined;
+  payment_date?: string | undefined;
+  payment_terms: string;
+  language: string;
+  paid_in_foreign_currency?: boolean | undefined;
+  line_units?: Array<LineUnit$Outbound> | undefined;
+};
+
+/** @internal */
+export const ExportDetails$outboundSchema: z.ZodMiniType<
+  ExportDetails$Outbound,
+  ExportDetails
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      version: z._default(z.literal(1), 1 as const),
+      kind: ApiOrderInvoiceRequestKind$outboundSchema,
+      incoterms: z.optional(z.string()),
+      incotermsDetail: z.optional(z.string()),
+      permits: z.optional(z.array(z.lazy(() => Permit$outboundSchema))),
+      paymentDate: z.optional(z.pipe(
+        z.date(),
+        z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+      )),
+      paymentTerms: z.string(),
+      language: z._default(Language$outboundSchema, "es"),
+      paidInForeignCurrency: z.optional(z.boolean()),
+      lineUnits: z.optional(z.array(z.lazy(() => LineUnit$outboundSchema))),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        incotermsDetail: "incoterms_detail",
+        paymentDate: "payment_date",
+        paymentTerms: "payment_terms",
+        paidInForeignCurrency: "paid_in_foreign_currency",
+        lineUnits: "line_units",
+      });
+    }),
+  )
+);
+
+export function exportDetailsToJSON(exportDetails: ExportDetails): string {
+  return JSON.stringify(ExportDetails$outboundSchema.parse(exportDetails));
+}
+
+/** @internal */
 export type ApiOrderInvoiceRequest$Outbound = {
+  metafields?: Array<ApiSharedObject601104d793$Outbound> | undefined;
   voucher_type: number;
   point_of_sale_id: string;
   invoice_date: string;
   due_date?: string | undefined;
   notes?: string | undefined;
   lines: Array<ApiOrderInvoiceRequestLine$Outbound>;
+  export_details?: ExportDetails$Outbound | undefined;
+  confirm_near_duplicate?: string | undefined;
 };
 
 /** @internal */
 export const ApiOrderInvoiceRequest$outboundSchema: z.ZodMiniType<
   ApiOrderInvoiceRequest$Outbound,
   ApiOrderInvoiceRequest
-> = z.pipe(
-  z.object({
-    voucherType: z.int(),
-    pointOfSaleId: z.string(),
-    invoiceDate: z.pipe(
-      z.date(),
-      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    ),
-    dueDate: z.optional(z.pipe(
-      z.date(),
-      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    notes: z.optional(z.string()),
-    lines: z.array(z.lazy(() =>
-      ApiOrderInvoiceRequestLine$outboundSchema
-    )),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      voucherType: "voucher_type",
-      pointOfSaleId: "point_of_sale_id",
-      invoiceDate: "invoice_date",
-      dueDate: "due_date",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      metafields: z.optional(z.array(ApiSharedObject601104d793$outboundSchema)),
+      voucherType: z.int(),
+      pointOfSaleId: z.string(),
+      invoiceDate: z.pipe(
+        z.date(),
+        z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+      ),
+      dueDate: z.optional(z.pipe(
+        z.date(),
+        z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+      )),
+      notes: z.optional(z.string()),
+      lines: z.array(z.lazy(() => ApiOrderInvoiceRequestLine$outboundSchema)),
+      exportDetails: z.optional(z.lazy(() =>
+        ExportDetails$outboundSchema
+      )),
+      confirmNearDuplicate: z.optional(z.string()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        voucherType: "voucher_type",
+        pointOfSaleId: "point_of_sale_id",
+        invoiceDate: "invoice_date",
+        dueDate: "due_date",
+        exportDetails: "export_details",
+        confirmNearDuplicate: "confirm_near_duplicate",
+      });
+    }),
+  )
 );
 
 export function apiOrderInvoiceRequestToJSON(

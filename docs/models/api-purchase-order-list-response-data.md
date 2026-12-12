@@ -14,15 +14,27 @@ let value: ApiPurchaseOrderListResponseData = {
   orderDate: new Date("2025-04-23"),
   expectedDate: new Date("2026-07-23"),
   currency: "Solomon Islands Dollar",
+  locationId: "894107c6-9312-44d3-a149-e7d15d8e56d6",
   supplier: {
-    id: "f4e712e3-5eee-48c0-94d7-da0d0822a24a",
+    id: "73701df9-cc25-4f39-89d3-0ecc1c8cf71d",
     name: "<value>",
   },
-  warehouse: {
-    id: "1d81895d-9d7f-44ea-9636-e0e6181dee4f",
-    name: "<value>",
-  },
-  createdAt: new Date("2025-09-24T08:29:13.102Z"),
+  warehouse: null,
+  createdAt: new Date("2025-06-02T14:51:05.696Z"),
+  tags: [
+    {
+      object: "tag",
+      id: "75a399b6-0212-4a82-9b75-ca998fb65f13",
+      scope: "purchase_order",
+      name: "<value>",
+      slug: "<value>",
+      color: "teal",
+      description: "huzzah heavenly until by t-shirt geez however",
+      archivedAt: new Date("2026-12-06T07:31:36.084Z"),
+      createdAt: new Date("2026-08-04T02:33:18.776Z"),
+      updatedAt: new Date("2026-03-09T19:55:25.442Z"),
+    },
+  ],
 };
 ```
 
@@ -38,6 +50,8 @@ let value: ApiPurchaseOrderListResponseData = {
 | `orderDate`                                                                                   | [Date](../types/rfcdate.md)                                                                   | :heavy_check_mark:                                                                            | N/A                                                                                           |
 | `expectedDate`                                                                                | [Date](../types/rfcdate.md)                                                                   | :heavy_check_mark:                                                                            | N/A                                                                                           |
 | `currency`                                                                                    | *string*                                                                                      | :heavy_check_mark:                                                                            | N/A                                                                                           |
+| `locationId`                                                                                  | *string*                                                                                      | :heavy_check_mark:                                                                            | Sucursal de la orden de compra. null cuando no tiene sucursal.                                |
 | `supplier`                                                                                    | [models.ApiSharedObject8aeeceaf0f](../models/api-shared-object8aeeceaf0f.md)                  | :heavy_check_mark:                                                                            | N/A                                                                                           |
 | `warehouse`                                                                                   | [models.ApiSharedObject8aeeceaf0f](../models/api-shared-object8aeeceaf0f.md)                  | :heavy_check_mark:                                                                            | N/A                                                                                           |
 | `createdAt`                                                                                   | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) | :heavy_check_mark:                                                                            | N/A                                                                                           |
+| `tags`                                                                                        | [models.ApiSharedObjected3905a55b](../models/api-shared-objected3905a55b.md)[]                | :heavy_check_mark:                                                                            | N/A                                                                                           |
