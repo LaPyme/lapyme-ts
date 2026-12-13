@@ -5,8 +5,24 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
+import {
+  ApiSharedObject2a1917c231,
+  ApiSharedObject2a1917c231$Outbound,
+  ApiSharedObject2a1917c231$outboundSchema,
+} from "./api-shared-object2a1917c231.js";
+import {
+  ApiSharedObjectc645f0beb6,
+  ApiSharedObjectc645f0beb6$Outbound,
+  ApiSharedObjectc645f0beb6$outboundSchema,
+} from "./api-shared-objectc645f0beb6.js";
 
 export type ApiStockTransferRequestItem = {
+  /**
+   * Select an inventory number by code or lot_id. Serial quantity is one. Unavailable outbound codes return line warnings.
+   */
+  lots?: Array<ApiSharedObject2a1917c231> | undefined;
+  componentLots?: Array<ApiSharedObjectc645f0beb6> | undefined;
   productId: string;
   quantity: number;
 };
@@ -14,15 +30,24 @@ export type ApiStockTransferRequestItem = {
 export type ApiStockTransferRequest = {
   sourceWarehouseId: string;
   targetWarehouseId: string;
-  transferDate: Date;
+  /**
+   * Fecha ISO (YYYY-MM-DD) u hora ISO 8601 completa.
+   */
+  transferDate: string;
   notes?: string | undefined;
   items: Array<ApiStockTransferRequestItem>;
   saveAsDraft?: boolean | undefined;
   markAsReceived?: boolean | undefined;
+  /**
+   * Only once the user confirms a near-duplicate 409: its metadata.confirmation.
+   */
+  confirmNearDuplicate?: string | undefined;
 };
 
 /** @internal */
 export type ApiStockTransferRequestItem$Outbound = {
+  lots?: Array<ApiSharedObject2a1917c231$Outbound> | undefined;
+  component_lots?: Array<ApiSharedObjectc645f0beb6$Outbound> | undefined;
   product_id: string;
   quantity: number;
 };
@@ -31,16 +56,23 @@ export type ApiStockTransferRequestItem$Outbound = {
 export const ApiStockTransferRequestItem$outboundSchema: z.ZodMiniType<
   ApiStockTransferRequestItem$Outbound,
   ApiStockTransferRequestItem
-> = z.pipe(
-  z.object({
-    productId: z.string(),
-    quantity: z.int(),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      productId: "product_id",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      lots: z.optional(z.array(ApiSharedObject2a1917c231$outboundSchema)),
+      componentLots: z.optional(
+        z.array(ApiSharedObjectc645f0beb6$outboundSchema),
+      ),
+      productId: z.string(),
+      quantity: z.int(),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        componentLots: "component_lots",
+        productId: "product_id",
+      });
+    }),
+  )
 );
 
 export function apiStockTransferRequestItemToJSON(
@@ -62,31 +94,36 @@ export type ApiStockTransferRequest$Outbound = {
   items: Array<ApiStockTransferRequestItem$Outbound>;
   save_as_draft?: boolean | undefined;
   mark_as_received?: boolean | undefined;
+  confirm_near_duplicate?: string | undefined;
 };
 
 /** @internal */
 export const ApiStockTransferRequest$outboundSchema: z.ZodMiniType<
   ApiStockTransferRequest$Outbound,
   ApiStockTransferRequest
-> = z.pipe(
-  z.object({
-    sourceWarehouseId: z.string(),
-    targetWarehouseId: z.string(),
-    transferDate: z.pipe(z.date(), z.transform(v => v.toISOString())),
-    notes: z.optional(z.string()),
-    items: z.array(z.lazy(() => ApiStockTransferRequestItem$outboundSchema)),
-    saveAsDraft: z.optional(z.boolean()),
-    markAsReceived: z.optional(z.boolean()),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      sourceWarehouseId: "source_warehouse_id",
-      targetWarehouseId: "target_warehouse_id",
-      transferDate: "transfer_date",
-      saveAsDraft: "save_as_draft",
-      markAsReceived: "mark_as_received",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      sourceWarehouseId: z.string(),
+      targetWarehouseId: z.string(),
+      transferDate: z.string(),
+      notes: z.optional(z.string()),
+      items: z.array(z.lazy(() => ApiStockTransferRequestItem$outboundSchema)),
+      saveAsDraft: z.optional(z.boolean()),
+      markAsReceived: z.optional(z.boolean()),
+      confirmNearDuplicate: z.optional(z.string()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        sourceWarehouseId: "source_warehouse_id",
+        targetWarehouseId: "target_warehouse_id",
+        transferDate: "transfer_date",
+        saveAsDraft: "save_as_draft",
+        markAsReceived: "mark_as_received",
+        confirmNearDuplicate: "confirm_near_duplicate",
+      });
+    }),
+  )
 );
 
 export function apiStockTransferRequestToJSON(

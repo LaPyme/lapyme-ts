@@ -13,8 +13,10 @@ let value: ApiPriceListDetailResponse = {
     isAutomatic: true,
     automaticPricingMode: "base_price_adjustment",
     adjustmentPercentage: 777.56,
+    sourcePriceListId: "c6ce5028-6ee0-4bd9-af26-d417c9f40547",
     taxInclusive: true,
-    createdAt: new Date("2026-04-27T09:09:47.845Z"),
+    voucherKind: "invoice",
+    createdAt: new Date("2026-10-13T01:07:25.558Z"),
     object: "price_list",
   },
 };
@@ -25,4 +27,4 @@ let value: ApiPriceListDetailResponse = {
 | Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `requestId`                                                                  | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
-| `data`                                                                       | [models.ApiSharedObject16ba66a421](../models/api-shared-object16ba66a421.md) | :heavy_check_mark:                                                           | N/A                                                                          |
+| `data`                                                                       | [models.ApiSharedObject7126eef152](../models/api-shared-object7126eef152.md) | :heavy_check_mark:                                                           | N/A                                                                          |
