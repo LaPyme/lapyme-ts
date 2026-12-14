@@ -5,20 +5,38 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../lib/schemas.js";
+import {
+  ApiSharedObjectd262209f92,
+  ApiSharedObjectd262209f92$Outbound,
+  ApiSharedObjectd262209f92$outboundSchema,
+} from "./api-shared-objectd262209f92.js";
 
 export type ApiPurchaseOrderReceiptRequestItem = {
-  purchaseOrderItemId: string;
+  /**
+   * Omit to receive a product that is not on the order. The product is added to the order with ordered quantity 0, and the received quantity must be greater than 0.
+   */
+  purchaseOrderItemId?: string | undefined;
+  /**
+   * Select an inventory number by code or lot_id. Serial quantity is one. Existing lot attributes may accompany an inbound selection.
+   */
+  lots?: Array<ApiSharedObjectd262209f92> | undefined;
   productId: string;
   receivedQuantity: number;
 };
 
 export type ApiPurchaseOrderReceiptRequest = {
   items: Array<ApiPurchaseOrderReceiptRequestItem>;
+  /**
+   * Only once the user confirms a near-duplicate 409: its metadata.confirmation.
+   */
+  confirmNearDuplicate?: string | undefined;
 };
 
 /** @internal */
 export type ApiPurchaseOrderReceiptRequestItem$Outbound = {
-  purchase_order_item_id: string;
+  purchase_order_item_id?: string | undefined;
+  lots?: Array<ApiSharedObjectd262209f92$Outbound> | undefined;
   product_id: string;
   received_quantity: number;
 };
@@ -27,19 +45,22 @@ export type ApiPurchaseOrderReceiptRequestItem$Outbound = {
 export const ApiPurchaseOrderReceiptRequestItem$outboundSchema: z.ZodMiniType<
   ApiPurchaseOrderReceiptRequestItem$Outbound,
   ApiPurchaseOrderReceiptRequestItem
-> = z.pipe(
-  z.object({
-    purchaseOrderItemId: z.string(),
-    productId: z.string(),
-    receivedQuantity: z.int(),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      purchaseOrderItemId: "purchase_order_item_id",
-      productId: "product_id",
-      receivedQuantity: "received_quantity",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      purchaseOrderItemId: z.optional(z.string()),
+      lots: z.optional(z.array(ApiSharedObjectd262209f92$outboundSchema)),
+      productId: z.string(),
+      receivedQuantity: z.number(),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        purchaseOrderItemId: "purchase_order_item_id",
+        productId: "product_id",
+        receivedQuantity: "received_quantity",
+      });
+    }),
+  )
 );
 
 export function apiPurchaseOrderReceiptRequestItemToJSON(
@@ -55,17 +76,28 @@ export function apiPurchaseOrderReceiptRequestItemToJSON(
 /** @internal */
 export type ApiPurchaseOrderReceiptRequest$Outbound = {
   items: Array<ApiPurchaseOrderReceiptRequestItem$Outbound>;
+  confirm_near_duplicate?: string | undefined;
 };
 
 /** @internal */
 export const ApiPurchaseOrderReceiptRequest$outboundSchema: z.ZodMiniType<
   ApiPurchaseOrderReceiptRequest$Outbound,
   ApiPurchaseOrderReceiptRequest
-> = z.object({
-  items: z.array(
-    z.lazy(() => ApiPurchaseOrderReceiptRequestItem$outboundSchema),
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      items: z.array(
+        z.lazy(() => ApiPurchaseOrderReceiptRequestItem$outboundSchema),
+      ),
+      confirmNearDuplicate: z.optional(z.string()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        confirmNearDuplicate: "confirm_near_duplicate",
+      });
+    }),
+  )
+);
 
 export function apiPurchaseOrderReceiptRequestToJSON(
   apiPurchaseOrderReceiptRequest: ApiPurchaseOrderReceiptRequest,

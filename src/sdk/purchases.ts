@@ -33,7 +33,7 @@ export class Purchases extends ClientSDK {
    * Crear compra
    *
    * @remarks
-   * Registra una compra y devuelve la operación creada junto con sus efectos de stock y contabilidad.
+   * Registrá una compra confirmada en La Pyme y consultá sus efectos en stock y contabilidad. Omití el campo status para evitar que la API responda con 422.
    */
   async createPurchase(
     request: operations.CreateApiPurchaseRequest,
