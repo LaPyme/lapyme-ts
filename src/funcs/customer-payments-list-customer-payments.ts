@@ -32,7 +32,7 @@ import { Result } from "../types/fp.js";
  * Listar cobranzas de clientes
  *
  * @remarks
- * Lista cobranzas de clientes con búsqueda, filtro por fecha, estado y paginación por cursor.
+ * Listá las cobranzas de tus clientes por estado y rango de fechas. Buscá por cliente, número de cobranza o método de pago y paginá con un cursor.
  */
 export function customerPaymentsListCustomerPayments(
   client: LapymeCore,
@@ -189,6 +189,7 @@ async function $do(
     M.jsonErr([400, 401, 403], errors.ApiErrorEnvelope$inboundSchema),
     M.jsonErr(429, errors.ApiErrorEnvelope$inboundSchema, { hdrs: true }),
     M.jsonErr(500, errors.ApiErrorEnvelope$inboundSchema),
+    M.jsonErr(503, errors.ApiErrorEnvelope$inboundSchema, { hdrs: true }),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });
