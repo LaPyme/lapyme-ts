@@ -16,7 +16,7 @@ export class CustomerPayments extends ClientSDK {
    * Listar cobranzas de clientes
    *
    * @remarks
-   * Lista cobranzas de clientes con búsqueda, filtro por fecha, estado y paginación por cursor.
+   * Listá las cobranzas de tus clientes por estado y rango de fechas. Buscá por cliente, número de cobranza o método de pago y paginá con un cursor.
    */
   async listCustomerPayments(
     request?: operations.ListApiCustomerPaymentsRequest | undefined,
@@ -33,7 +33,7 @@ export class CustomerPayments extends ClientSDK {
    * Crear cobranza de cliente
    *
    * @remarks
-   * Registra una cobranza de cliente con uno o más métodos de pago, aplicaciones a ventas o cuenta corriente, retenciones y datos de cheque cuando corresponde.
+   * Registra una cobranza de cliente con uno o más métodos de pago, aplicaciones a ventas o cuenta corriente, retenciones y datos de cheque cuando corresponde. Para cobrar y aplicar una nota de crédito en la misma operación, enviá el importe cobrado en applications, las facturas que reciben el crédito en credit_target_applications y la nota de crédito en credit_note_applications. Reintentar con la misma Idempotency-Key y los mismos datos devuelve la cobranza original con idempotent_replay en true y no registra otra; reutilizar la clave con datos distintos devuelve 409 IDEMPOTENCY_CONFLICT. Ante un 503, reintentá con la misma clave.
    */
   async createCustomerPayment(
     request: operations.CreateApiCustomerPaymentRequest,
@@ -50,7 +50,7 @@ export class CustomerPayments extends ClientSDK {
    * Obtener cobranza de cliente
    *
    * @remarks
-   * Obtiene una cobranza de cliente por ID.
+   * Consultá el detalle de una cobranza por su ID en la API de La Pyme. Revisá el importe, el cliente, los medios de pago y las aplicaciones de la cobranza.
    */
   async getCustomerPayment(
     request: operations.GetApiCustomerPaymentRequest,

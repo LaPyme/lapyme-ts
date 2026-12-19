@@ -23,7 +23,7 @@ let value: ApiInventoryListResponseData = {
       variantOptions: {},
       optionNames: [],
       category: {
-        id: "266530ce-75cf-40a4-81e8-226c43eeb6d9",
+        id: "2d8f757f-880c-44ea-a2a2-181f028ad2c8",
         name: "<value>",
       },
       productType: "service",
@@ -42,5 +42,5 @@ let value: ApiInventoryListResponseData = {
 
 | Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
 | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `warehouse`                                                                            | [models.ApiSharedObjectadcf6da6ce](../models/api-shared-objectadcf6da6ce.md)           | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `warehouse`                                                                            | [models.ApiSharedObject743a1706af](../models/api-shared-object743a1706af.md)           | :heavy_check_mark:                                                                     | N/A                                                                                    |
 | `items`                                                                                | [models.ApiInventoryListResponseItem](../models/api-inventory-list-response-item.md)[] | :heavy_check_mark:                                                                     | N/A                                                                                    |
