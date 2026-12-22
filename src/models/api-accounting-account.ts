@@ -5,70 +5,124 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
-import * as openEnums from "../types/enums.js";
-import { OpenEnum } from "../types/enums.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
+import {
+  ApiSharedEnum1d20f1f7e9,
+  ApiSharedEnum1d20f1f7e9$inboundSchema,
+} from "./api-shared-enum1d20f1f7e9.js";
+import {
+  ApiSharedEnum24ff078b2b,
+  ApiSharedEnum24ff078b2b$inboundSchema,
+} from "./api-shared-enum24ff078b2b.js";
+import {
+  ApiSharedEnum51b94e9b7d,
+  ApiSharedEnum51b94e9b7d$inboundSchema,
+} from "./api-shared-enum51b94e9b7d.js";
+import {
+  ApiSharedEnum5433445ffc,
+  ApiSharedEnum5433445ffc$inboundSchema,
+} from "./api-shared-enum5433445ffc.js";
+import {
+  ApiSharedEnum5906224464,
+  ApiSharedEnum5906224464$inboundSchema,
+} from "./api-shared-enum5906224464.js";
+import {
+  ApiSharedEnuma6084829bf,
+  ApiSharedEnuma6084829bf$inboundSchema,
+} from "./api-shared-enuma6084829bf.js";
+import {
+  ApiSharedEnumb8eb0c7112,
+  ApiSharedEnumb8eb0c7112$inboundSchema,
+} from "./api-shared-enumb8eb0c7112.js";
+import {
+  ApiSharedEnumc8cc43c666,
+  ApiSharedEnumc8cc43c666$inboundSchema,
+} from "./api-shared-enumc8cc43c666.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
-
-export const NormalBalance = {
-  Debit: "debit",
-  Credit: "credit",
-} as const;
-export type NormalBalance = OpenEnum<typeof NormalBalance>;
 
 export type ApiAccountingAccount = {
   object: "account";
   id: string;
   code: string | null;
   name: string;
-  type: string;
-  normalBalance: NormalBalance;
-  systemRole: string | null;
+  description: string | null;
+  type: ApiSharedEnum5433445ffc;
+  normalBalance: ApiSharedEnum1d20f1f7e9;
+  systemRole: ApiSharedEnumc8cc43c666 | null;
   isActive: boolean;
   isPostable: boolean;
   parentId: string | null;
-  incomeStatementCategory: string | null;
+  incomeStatementCategory: ApiSharedEnuma6084829bf | null;
   isInflationAdjustable: boolean;
+  /**
+   * Subtipo aceptado de una cuenta imputable. Null en una cuenta que agrupa o en una cuenta sin clasificar.
+   */
+  subtype: ApiSharedEnum24ff078b2b | null;
+  /**
+   * Corriente o no corriente, solo para activo y pasivo. Null significa desconocido.
+   */
+  maturity: ApiSharedEnum51b94e9b7d | null;
+  /**
+   * Naturaleza (Deudora o Acreedora) derivada del subtipo. Solo lectura. Null si la cuenta agrupa o no tiene subtipo. `normalBalance` sigue el tipo de cuenta.
+   */
+  normalSide: ApiSharedEnum1d20f1f7e9 | null;
+  /**
+   * Estado de clasificación derivado. Solo lectura.
+   */
+  classificationStatus: ApiSharedEnumb8eb0c7112;
+  /**
+   * Estado de revisión interna del subtipo. Solo lectura.
+   */
+  classificationReviewState: ApiSharedEnum5906224464 | null;
 };
-
-/** @internal */
-export const NormalBalance$inboundSchema: z.ZodMiniType<
-  NormalBalance,
-  unknown
-> = openEnums.inboundSchema(NormalBalance);
 
 /** @internal */
 export const ApiAccountingAccount$inboundSchema: z.ZodMiniType<
   ApiAccountingAccount,
   unknown
-> = z.pipe(
-  z.object({
-    object: types.literal("account"),
-    id: types.string(),
-    code: types.nullable(types.string()),
-    name: types.string(),
-    type: types.string(),
-    normal_balance: NormalBalance$inboundSchema,
-    system_role: types.nullable(types.string()),
-    is_active: types.boolean(),
-    is_postable: types.boolean(),
-    parent_id: types.nullable(types.string()),
-    income_statement_category: types.nullable(types.string()),
-    is_inflation_adjustable: types.boolean(),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "normal_balance": "normalBalance",
-      "system_role": "systemRole",
-      "is_active": "isActive",
-      "is_postable": "isPostable",
-      "parent_id": "parentId",
-      "income_statement_category": "incomeStatementCategory",
-      "is_inflation_adjustable": "isInflationAdjustable",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      object: types.literal("account"),
+      id: types.string(),
+      code: types.nullable(types.string()),
+      name: types.string(),
+      description: types.nullable(types.string()),
+      type: ApiSharedEnum5433445ffc$inboundSchema,
+      normal_balance: ApiSharedEnum1d20f1f7e9$inboundSchema,
+      system_role: types.nullable(ApiSharedEnumc8cc43c666$inboundSchema),
+      is_active: types.boolean(),
+      is_postable: types.boolean(),
+      parent_id: types.nullable(types.string()),
+      income_statement_category: types.nullable(
+        ApiSharedEnuma6084829bf$inboundSchema,
+      ),
+      is_inflation_adjustable: types.boolean(),
+      subtype: types.nullable(ApiSharedEnum24ff078b2b$inboundSchema),
+      maturity: types.nullable(ApiSharedEnum51b94e9b7d$inboundSchema),
+      normal_side: types.nullable(ApiSharedEnum1d20f1f7e9$inboundSchema),
+      classification_status: ApiSharedEnumb8eb0c7112$inboundSchema,
+      classification_review_state: types.nullable(
+        ApiSharedEnum5906224464$inboundSchema,
+      ),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "normal_balance": "normalBalance",
+        "system_role": "systemRole",
+        "is_active": "isActive",
+        "is_postable": "isPostable",
+        "parent_id": "parentId",
+        "income_statement_category": "incomeStatementCategory",
+        "is_inflation_adjustable": "isInflationAdjustable",
+        "normal_side": "normalSide",
+        "classification_status": "classificationStatus",
+        "classification_review_state": "classificationReviewState",
+      });
+    }),
+  )
 );
 
 export function apiAccountingAccountFromJSON(
