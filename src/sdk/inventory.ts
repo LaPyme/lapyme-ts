@@ -14,10 +14,10 @@ export class Inventory extends ClientSDK {
    * Consultar inventario por depósito
    *
    * @remarks
-   * Devuelve el inventario de un depósito específico con filtros por categoría, tipo y cantidades.
+   * Devuelve el inventario de un depósito específico con filtros por categoría, tipo y cantidades. Con `below_minimum=true` devuelve los productos por debajo de su stock mínimo, con el stock de todos los depósitos y la cantidad sugerida para pedir, igual que Reponer. Esa lista necesita también el scope `purchase_orders:read` y un miembro que vea todos los depósitos.
    */
   async listInventory(
-    request: operations.ListApiInventoryRequest,
+    request?: operations.ListApiInventoryRequest | undefined,
     options?: RequestOptions,
   ): Promise<operations.ListApiInventoryResponse> {
     return unwrapAsync(inventoryListInventory(
@@ -31,10 +31,10 @@ export class Inventory extends ClientSDK {
    * Listar movimientos de inventario
    *
    * @remarks
-   * Lista el historial de movimientos de inventario del producto, opcionalmente filtrado por depósito.
+   * Lista movimientos de inventario del producto o de toda la organización. Para auditar stock, omití product_id y usá movement_type, created_from y created_to. Sin product_id, los movimientos se ordenan del más reciente al más antiguo y los saldos acumulados son null.
    */
   async listInventoryMovements(
-    request: operations.ListApiInventoryMovementsRequest,
+    request?: operations.ListApiInventoryMovementsRequest | undefined,
     options?: RequestOptions,
   ): Promise<operations.ListApiInventoryMovementsResponse> {
     return unwrapAsync(inventoryListInventoryMovements(
