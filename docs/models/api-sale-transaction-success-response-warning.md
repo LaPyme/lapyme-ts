@@ -1,0 +1,21 @@
+# ApiSaleTransactionSuccessResponseWarning
+
+## Example Usage
+
+```typescript
+import { ApiSaleTransactionSuccessResponseWarning } from "lapyme/models";
+
+let value: ApiSaleTransactionSuccessResponseWarning = {
+  code: "<value>",
+  message: "<value>",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                       | Type                                                                                                                                                        | Required                                                                                                                                                    | Description                                                                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `code`                                                                                                                                                      | *string*                                                                                                                                                    | :heavy_check_mark:                                                                                                                                          | N/A                                                                                                                                                         |
+| `message`                                                                                                                                                   | *string*                                                                                                                                                    | :heavy_check_mark:                                                                                                                                          | N/A                                                                                                                                                         |
+| `field`                                                                                                                                                     | *string*                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                          | N/A                                                                                                                                                         |
+| `metadata`                                                                                                                                                  | [models.ApiSharedObject4aaf390016](../models/api-shared-object4aaf390016.md)                                                                                | :heavy_minus_sign:                                                                                                                                          | Presente en `INSUFFICIENT_STOCK`: la venta se guardó y dejó el producto con stock negativo en ese depósito. `stock_after` es el stock disponible que quedó. |

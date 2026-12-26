@@ -5,18 +5,36 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import {
-  ApiSharedObjectd371740910,
-  ApiSharedObjectd371740910$inboundSchema,
-} from "./api-shared-objectd371740910.js";
+  ApiSharedObjectcbcdbf3dfa,
+  ApiSharedObjectcbcdbf3dfa$inboundSchema,
+} from "./api-shared-objectcbcdbf3dfa.js";
+import {
+  ApiSharedObjectefc7280bed,
+  ApiSharedObjectefc7280bed$inboundSchema,
+} from "./api-shared-objectefc7280bed.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
+export type ApiProductCreateResponseVariant = {
+  id: string;
+  sku: string;
+  variantOptions: { [k: string]: string } | null;
+};
+
 export type ApiProductCreateResponseData = {
-  product: ApiSharedObjectd371740910;
+  product: ApiSharedObjectefc7280bed;
+  /**
+   * Every variant of the created product, including the one in product. One entry for a product without variants.
+   */
+  variants: Array<ApiProductCreateResponseVariant>;
   idempotentReplay: boolean;
+  /**
+   * USD conversions used by this save. Empty when no conversion was resolved or costs are hidden. Create replay returns the original evidence.
+   */
+  costConversions: Array<ApiSharedObjectcbcdbf3dfa>;
 };
 
 export type ApiProductCreateResponse = {
@@ -26,19 +44,55 @@ export type ApiProductCreateResponse = {
 };
 
 /** @internal */
+export const ApiProductCreateResponseVariant$inboundSchema: z.ZodMiniType<
+  ApiProductCreateResponseVariant,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      id: types.string(),
+      sku: types.string(),
+      variant_options: types.nullable(z.record(z.string(), types.string())),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "variant_options": "variantOptions",
+      });
+    }),
+  )
+);
+
+export function apiProductCreateResponseVariantFromJSON(
+  jsonString: string,
+): SafeParseResult<ApiProductCreateResponseVariant, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ApiProductCreateResponseVariant$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ApiProductCreateResponseVariant' from JSON`,
+  );
+}
+
+/** @internal */
 export const ApiProductCreateResponseData$inboundSchema: z.ZodMiniType<
   ApiProductCreateResponseData,
   unknown
-> = z.pipe(
-  z.object({
-    product: ApiSharedObjectd371740910$inboundSchema,
-    idempotent_replay: types.boolean(),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "idempotent_replay": "idempotentReplay",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      product: ApiSharedObjectefc7280bed$inboundSchema,
+      variants: z.array(
+        z.lazy(() => ApiProductCreateResponseVariant$inboundSchema),
+      ),
+      idempotent_replay: types.boolean(),
+      cost_conversions: z.array(ApiSharedObjectcbcdbf3dfa$inboundSchema),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "idempotent_replay": "idempotentReplay",
+        "cost_conversions": "costConversions",
+      });
+    }),
+  )
 );
 
 export function apiProductCreateResponseDataFromJSON(
@@ -55,17 +109,19 @@ export function apiProductCreateResponseDataFromJSON(
 export const ApiProductCreateResponse$inboundSchema: z.ZodMiniType<
   ApiProductCreateResponse,
   unknown
-> = z.pipe(
-  z.object({
-    request_id: types.string(),
-    data: z.lazy(() => ApiProductCreateResponseData$inboundSchema),
-    warnings: z.array(z.any()),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "request_id": "requestId",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      request_id: types.string(),
+      data: z.lazy(() => ApiProductCreateResponseData$inboundSchema),
+      warnings: z.array(z.any()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "request_id": "requestId",
+      });
+    }),
+  )
 );
 
 export function apiProductCreateResponseFromJSON(
