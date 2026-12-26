@@ -7,9 +7,7 @@ import { ListApiInventoryResponse } from "lapyme/models/operations";
 
 let value: ListApiInventoryResponse = {
   headers: {
-    "key": [
-      "<value 1>",
-    ],
+    "key": [],
   },
   result: {
     requestId: "<id>",
@@ -25,29 +23,33 @@ let value: ListApiInventoryResponse = {
       items: [
         {
           object: "inventory_item",
-          productId: "d37a30d3-ff9f-485f-854b-54a8eda05dd7",
+          productId: "37a30d3f-f9f8-45f5-b4b5-4a8eda05dd71",
           productName: "<value>",
           sku: "<value>",
           variantOptions: {},
-          optionNames: [],
+          optionNames: [
+            "<value 1>",
+            "<value 2>",
+            "<value 3>",
+          ],
           category: {
-            id: "266530ce-75cf-40a4-81e8-226c43eeb6d9",
+            id: "2d8f757f-880c-44ea-a2a2-181f028ad2c8",
             name: "<value>",
           },
-          productType: "service",
+          productType: "product",
           stock: {
-            available: 2252.57,
-            onHand: 6590.46,
-            reserved: 1503.83,
-            incoming: 7864.31,
+            available: 6590.46,
+            onHand: 1503.83,
+            reserved: 7864.31,
+            incoming: 3732.15,
           },
         },
       ],
     },
-    hasMore: true,
-    nextCursor: "<value>",
+    hasMore: false,
+    nextCursor: null,
     object: "list",
-    url: "https://pertinent-opera.info/",
+    url: "https://posh-hovel.info",
   },
 };
 ```

@@ -5,17 +5,17 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import {
-  ApiSharedObjectbea6e6be70,
-  ApiSharedObjectbea6e6be70$inboundSchema,
-} from "./api-shared-objectbea6e6be70.js";
+  ApiSharedObjectb90df1f339,
+  ApiSharedObjectb90df1f339$inboundSchema,
+} from "./api-shared-objectb90df1f339.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type ApiPaymentMethodUpdateResponseData = {
-  paymentMethod: ApiSharedObjectbea6e6be70;
+  paymentMethod: ApiSharedObjectb90df1f339;
 };
 
 export type ApiPaymentMethodUpdateResponse = {
@@ -28,15 +28,17 @@ export type ApiPaymentMethodUpdateResponse = {
 export const ApiPaymentMethodUpdateResponseData$inboundSchema: z.ZodMiniType<
   ApiPaymentMethodUpdateResponseData,
   unknown
-> = z.pipe(
-  z.object({
-    payment_method: ApiSharedObjectbea6e6be70$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "payment_method": "paymentMethod",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      payment_method: ApiSharedObjectb90df1f339$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "payment_method": "paymentMethod",
+      });
+    }),
+  )
 );
 
 export function apiPaymentMethodUpdateResponseDataFromJSON(
@@ -54,17 +56,19 @@ export function apiPaymentMethodUpdateResponseDataFromJSON(
 export const ApiPaymentMethodUpdateResponse$inboundSchema: z.ZodMiniType<
   ApiPaymentMethodUpdateResponse,
   unknown
-> = z.pipe(
-  z.object({
-    request_id: types.string(),
-    data: z.lazy(() => ApiPaymentMethodUpdateResponseData$inboundSchema),
-    warnings: z.array(z.any()),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "request_id": "requestId",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      request_id: types.string(),
+      data: z.lazy(() => ApiPaymentMethodUpdateResponseData$inboundSchema),
+      warnings: z.array(z.any()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "request_id": "requestId",
+      });
+    }),
+  )
 );
 
 export function apiPaymentMethodUpdateResponseFromJSON(

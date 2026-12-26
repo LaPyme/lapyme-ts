@@ -5,13 +5,17 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import {
   ApiSharedEnum8d46e1ec20,
   ApiSharedEnum8d46e1ec20$inboundSchema,
 } from "./api-shared-enum8d46e1ec20.js";
+import {
+  ApiSharedEnume6883ba068,
+  ApiSharedEnume6883ba068$inboundSchema,
+} from "./api-shared-enume6883ba068.js";
 import {
   ApiSharedEnumff49232140,
   ApiSharedEnumff49232140$inboundSchema,
@@ -21,13 +25,13 @@ import {
   ApiSharedObject5884d24e45$inboundSchema,
 } from "./api-shared-object5884d24e45.js";
 import {
+  ApiSharedObject743a1706af,
+  ApiSharedObject743a1706af$inboundSchema,
+} from "./api-shared-object743a1706af.js";
+import {
   ApiSharedObject8aeeceaf0f,
   ApiSharedObject8aeeceaf0f$inboundSchema,
 } from "./api-shared-object8aeeceaf0f.js";
-import {
-  ApiSharedObjectadcf6da6ce,
-  ApiSharedObjectadcf6da6ce$inboundSchema,
-} from "./api-shared-objectadcf6da6ce.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type ApiInventoryListResponseItem = {
@@ -40,10 +44,33 @@ export type ApiInventoryListResponseItem = {
   category: ApiSharedObject8aeeceaf0f | null;
   productType: ApiSharedEnumff49232140;
   stock: ApiSharedObject5884d24e45;
+  /**
+   * Solo con below_minimum. Mínimo que usa Reponer: el fijo o, si no hay, el automático.
+   */
+  minimumStock?: number | null | undefined;
+  /**
+   * Solo con below_minimum. Si el mínimo es fijo o automático.
+   */
+  minimumStockSource?: ApiSharedEnume6883ba068 | null | undefined;
+  /**
+   * Solo con below_minimum. Unidades vendidas por día en los últimos 30 días completos.
+   */
+  salesPerDay?: number | undefined;
+  /**
+   * Solo con below_minimum. Unidades en órdenes de compra en borrador.
+   */
+  draftQuantity?: number | undefined;
+  /**
+   * Solo con below_minimum. Unidades enteras para pedir, como en Reponer.
+   */
+  suggestedOrderQuantity?: number | undefined;
 };
 
 export type ApiInventoryListResponseData = {
-  warehouse: ApiSharedObjectadcf6da6ce;
+  /**
+   * null con below_minimum, que suma todos los depósitos.
+   */
+  warehouse: ApiSharedObject743a1706af | null;
   items: Array<ApiInventoryListResponseItem>;
 };
 
@@ -66,27 +93,41 @@ export type ApiInventoryListResponse = {
 export const ApiInventoryListResponseItem$inboundSchema: z.ZodMiniType<
   ApiInventoryListResponseItem,
   unknown
-> = z.pipe(
-  z.object({
-    object: types.literal("inventory_item"),
-    product_id: types.string(),
-    product_name: types.string(),
-    sku: types.string(),
-    variant_options: types.nullable(z.record(z.string(), types.string())),
-    option_names: z.array(types.string()),
-    category: types.nullable(ApiSharedObject8aeeceaf0f$inboundSchema),
-    product_type: ApiSharedEnumff49232140$inboundSchema,
-    stock: ApiSharedObject5884d24e45$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "product_id": "productId",
-      "product_name": "productName",
-      "variant_options": "variantOptions",
-      "option_names": "optionNames",
-      "product_type": "productType",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      object: types.literal("inventory_item"),
+      product_id: types.string(),
+      product_name: types.string(),
+      sku: types.string(),
+      variant_options: types.nullable(z.record(z.string(), types.string())),
+      option_names: z.array(types.string()),
+      category: types.nullable(ApiSharedObject8aeeceaf0f$inboundSchema),
+      product_type: ApiSharedEnumff49232140$inboundSchema,
+      stock: ApiSharedObject5884d24e45$inboundSchema,
+      minimum_stock: z.optional(z.nullable(types.number())),
+      minimum_stock_source: z.optional(
+        z.nullable(ApiSharedEnume6883ba068$inboundSchema),
+      ),
+      sales_per_day: types.optional(types.number()),
+      draft_quantity: types.optional(types.number()),
+      suggested_order_quantity: types.optional(types.number()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "product_id": "productId",
+        "product_name": "productName",
+        "variant_options": "variantOptions",
+        "option_names": "optionNames",
+        "product_type": "productType",
+        "minimum_stock": "minimumStock",
+        "minimum_stock_source": "minimumStockSource",
+        "sales_per_day": "salesPerDay",
+        "draft_quantity": "draftQuantity",
+        "suggested_order_quantity": "suggestedOrderQuantity",
+      });
+    }),
+  )
 );
 
 export function apiInventoryListResponseItemFromJSON(
@@ -103,10 +144,12 @@ export function apiInventoryListResponseItemFromJSON(
 export const ApiInventoryListResponseData$inboundSchema: z.ZodMiniType<
   ApiInventoryListResponseData,
   unknown
-> = z.object({
-  warehouse: ApiSharedObjectadcf6da6ce$inboundSchema,
-  items: z.array(z.lazy(() => ApiInventoryListResponseItem$inboundSchema)),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    warehouse: types.nullable(ApiSharedObject743a1706af$inboundSchema),
+    items: z.array(z.lazy(() => ApiInventoryListResponseItem$inboundSchema)),
+  })
+);
 
 export function apiInventoryListResponseDataFromJSON(
   jsonString: string,
@@ -122,22 +165,24 @@ export function apiInventoryListResponseDataFromJSON(
 export const ApiInventoryListResponse$inboundSchema: z.ZodMiniType<
   ApiInventoryListResponse,
   unknown
-> = z.pipe(
-  z.object({
-    request_id: types.string(),
-    data: z.lazy(() => ApiInventoryListResponseData$inboundSchema),
-    has_more: types.boolean(),
-    next_cursor: types.nullable(types.string()),
-    object: ApiSharedEnum8d46e1ec20$inboundSchema,
-    url: types.string(),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "request_id": "requestId",
-      "has_more": "hasMore",
-      "next_cursor": "nextCursor",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      request_id: types.string(),
+      data: z.lazy(() => ApiInventoryListResponseData$inboundSchema),
+      has_more: types.boolean(),
+      next_cursor: types.nullable(types.string()),
+      object: ApiSharedEnum8d46e1ec20$inboundSchema,
+      url: types.string(),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "request_id": "requestId",
+        "has_more": "hasMore",
+        "next_cursor": "nextCursor",
+      });
+    }),
+  )
 );
 
 export function apiInventoryListResponseFromJSON(

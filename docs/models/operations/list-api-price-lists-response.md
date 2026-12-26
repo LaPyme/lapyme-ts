@@ -9,13 +9,14 @@ let value: ListApiPriceListsResponse = {
   headers: {
     "key": [
       "<value 1>",
+      "<value 2>",
     ],
     "key1": [
       "<value 1>",
-      "<value 2>",
-      "<value 3>",
     ],
-    "key2": [],
+    "key2": [
+      "<value 1>",
+    ],
   },
   result: {
     requestId: "<id>",
@@ -26,15 +27,17 @@ let value: ListApiPriceListsResponse = {
         isAutomatic: true,
         automaticPricingMode: "base_price_adjustment",
         adjustmentPercentage: 7047.14,
+        sourcePriceListId: "9998d21d-5f35-45ff-b0a7-fc3796447bf8",
         taxInclusive: true,
-        createdAt: new Date("2025-10-14T08:59:31.623Z"),
+        voucherKind: null,
+        createdAt: new Date("2025-08-10T13:39:37.527Z"),
         object: "price_list",
       },
     ],
     hasMore: false,
     nextCursor: "<value>",
     object: "list",
-    url: "https://tired-collectivization.com",
+    url: "https://serpentine-opera.biz/",
   },
 };
 ```
