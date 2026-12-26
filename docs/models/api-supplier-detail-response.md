@@ -18,16 +18,23 @@ let value: ApiSupplierDetailResponse = {
     taxId: "<id>",
     taxIdType: "<value>",
     taxCategory: "<value>",
-    paymentTermId: "<id>",
-    isActive: false,
-    country: "Greece",
+    paymentTermDays: 686878,
+    paymentTermLabel: "<value>",
+    paymentTermInstallmentDays: [
+      804611,
+    ],
+    leadTimeDays: 274000,
+    isActive: true,
+    tags: [],
+    defaultAccountId: null,
+    country: "Solomon Islands",
     provinceId: "<id>",
-    city: "West Caterina",
-    address: "68473 Lake Drive",
+    city: "Port Gregoria",
+    address: "10809 The Oaks",
     apartment: "<value>",
-    postalCode: "08096",
-    createdAt: new Date("2026-06-17T11:47:26.140Z"),
-    updatedAt: new Date("2025-06-06T17:36:15.305Z"),
+    postalCode: "65974-4988",
+    createdAt: new Date("2025-01-18T11:07:21.778Z"),
+    updatedAt: new Date("2026-06-18T07:59:05.302Z"),
   },
 };
 ```
@@ -37,4 +44,4 @@ let value: ApiSupplierDetailResponse = {
 | Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `requestId`                                                                  | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
-| `data`                                                                       | [models.ApiSharedObjectac822ca2fd](../models/api-shared-objectac822ca2fd.md) | :heavy_check_mark:                                                           | N/A                                                                          |
+| `data`                                                                       | [models.ApiSharedObjectaf1fa4d093](../models/api-shared-objectaf1fa4d093.md) | :heavy_check_mark:                                                           | N/A                                                                          |

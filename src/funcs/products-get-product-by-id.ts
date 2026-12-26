@@ -5,14 +5,13 @@
 
 import * as z from "zod/v4-mini";
 import { LapymeCore } from "../core.js";
-import { encodeSimple } from "../lib/encodings.js";
+import { encodeFormQuery, encodeSimple } from "../lib/encodings.js";
 import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
-import { RequestOptions } from "../lib/sdks.js";
+import { encodePath, RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
-import { pathToFunc } from "../lib/url.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -32,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Obtener producto por ID
  *
  * @remarks
- * Devuelve el detalle persistido del producto.
+ * Devuelve el detalle persistido de la variante, incluido su recargo. Los combos también devuelven el modo de precio y el ajuste sobre la suma de componentes. Sin include[]=metafields, los valores de los campos personalizados se devuelven como strings.
  */
 export function productsGetProductById(
   client: LapymeCore,
@@ -98,7 +97,15 @@ async function $do(
       charEncoding: "percent",
     }),
   };
-  const path = pathToFunc("/api/v1/products/{product_id}")(pathParams);
+  const pathResult = encodePath("/api/v1/products/{product_id}", pathParams);
+  if (!pathResult.ok) {
+    return [pathResult, { status: "invalid" }];
+  }
+  const path = pathResult.value;
+
+  const query = encodeFormQuery({
+    "include[]": payload["include[]"],
+  });
 
   const headers = new Headers(compactMap({
     Accept: "application/json",
@@ -139,6 +146,7 @@ async function $do(
     baseURL: options?.serverURL,
     path: path,
     headers: headers,
+    query: query,
     body: body,
     userAgent: client._options.userAgent,
     timeoutMs: options?.timeoutMs || client._options.timeoutMs || -1,
@@ -182,6 +190,7 @@ async function $do(
     M.jsonErr([400, 401, 403, 404], errors.ApiErrorEnvelope$inboundSchema),
     M.jsonErr(429, errors.ApiErrorEnvelope$inboundSchema, { hdrs: true }),
     M.jsonErr(500, errors.ApiErrorEnvelope$inboundSchema),
+    M.jsonErr(503, errors.ApiErrorEnvelope$inboundSchema, { hdrs: true }),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });
