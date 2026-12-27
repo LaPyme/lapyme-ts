@@ -10,12 +10,12 @@ let value: ApiSharedObjecta9f7340006 = {
   warehouseCount: 34761,
   byWarehouse: [
     {
-      warehouseId: "8355b424-e8f1-4b19-a424-22b1798decfe",
+      warehouseId: "6b35a8ca-8353-4449-8182-ecbb3b4ebac9",
       warehouseName: "<value>",
-      quantity: 1678.21,
-      onHand: 2292.22,
-      reservedQuantity: 4791.26,
-      incomingQuantity: 4053.93,
+      quantity: 1759.28,
+      onHand: 8812.1,
+      reservedQuantity: 1546.39,
+      incomingQuantity: 4499.87,
     },
   ],
 };

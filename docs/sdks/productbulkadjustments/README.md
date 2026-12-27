@@ -8,7 +8,7 @@
 
 ## create
 
-Aplica ajustes masivos de costo o precio base sobre una selección de productos.
+Aplica ajustes masivos de costo o precio base sobre una selección de productos. Con la credencial de un miembro (app conectada), target=cost también requiere que su rol tenga el permiso Ver costos. Las API keys de la organización no lo necesitan.
 
 ### Example Usage: default
 
@@ -175,4 +175,5 @@ run();
 | errors.ApiErrorEnvelope   | 400, 401, 403, 409        | application/json          |
 | errors.ApiErrorEnvelope   | 429                       | application/json          |
 | errors.ApiErrorEnvelope   | 500                       | application/json          |
+| errors.ApiErrorEnvelope   | 503                       | application/json          |
 | errors.LapymeDefaultError | 4XX, 5XX                  | \*/\*                     |

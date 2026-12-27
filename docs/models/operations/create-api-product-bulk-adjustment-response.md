@@ -6,23 +6,22 @@
 import { CreateApiProductBulkAdjustmentResponse } from "lapyme/models/operations";
 
 let value: CreateApiProductBulkAdjustmentResponse = {
-  headers: {
-    "key": [],
-    "key1": [
-      "<value 1>",
-      "<value 2>",
-    ],
-  },
+  headers: {},
   result: {
     requestId: "<id>",
     data: {
       productBulkAdjustment: {
         object: "product_bulk_adjustment",
-        updated: 29183,
-        skipped: 415247,
+        status: "completed",
+        updated: 415247,
+        skipped: 157350,
+        skippedByReason: {},
       },
     },
-    warnings: [],
+    warnings: [
+      "<value 1>",
+      "<value 2>",
+    ],
   },
 };
 ```
