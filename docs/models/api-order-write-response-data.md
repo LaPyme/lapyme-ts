@@ -8,48 +8,56 @@ import { ApiOrderWriteResponseData } from "lapyme/models";
 let value: ApiOrderWriteResponseData = {
   order: {
     object: "order",
-    id: "81acef22-e9e2-4698-ad96-d152ee741945",
+    id: "59658c39-c825-4e87-8eb5-c84b1313295f",
     orderNumber: "<value>",
-    rawOrderNumber: 242811,
-    orderDate: new Date("2026-06-29T10:32:19.053Z"),
-    customerId: "d61a9655-7f8b-4cda-a395-b437c43a24a4",
+    rawOrderNumber: 771118,
+    externalOrderReference: "<value>",
+    orderDate: new Date("2024-04-21T06:07:22.953Z"),
+    customerId: "3d149c5e-be20-4dcc-a5d0-7d40c7509174",
     customerName: "<value>",
-    customerTaxId: null,
-    itemsCount: 536090,
-    totalUnits: 789531,
-    discountAmount: 865474,
-    subtotal: 82325,
-    taxAmount: 5330,
-    total: 377906,
-    currency: "PES",
-    orderStatus: "completed",
-    preparationStatus: "fulfilled",
-    invoicingStatus: "partially_invoiced",
+    customerTaxId: "<id>",
+    customerLocationId: "80ebc575-2749-4aa9-af03-7159d9920891",
+    customerLocation: {
+      id: "7bc9d399-b96f-4d46-a585-35e062e8f21f",
+      name: "<value>",
+    },
+    itemsCount: 636515,
+    totalUnits: 9870.75,
+    discountAmount: 853624,
+    discountPercentage: 4353.68,
+    subtotal: 398727,
+    taxAmount: 374425,
+    total: 774492,
+    currency: "USD",
+    orderStatus: "open",
+    preparationStatus: "partially_fulfilled",
+    invoicingStatus: "invoiced",
     notes: "<value>",
-    createdAt: new Date("2026-11-24T16:57:34.205Z"),
+    createdAt: new Date("2025-06-03T00:43:34.708Z"),
+    updatedAt: new Date("2024-02-14T17:29:04.373Z"),
     createdByName: "<value>",
-    createdBy: "580b93a8-4df4-4b17-83c1-9a9712f75b19",
-    lineItems: [
+    salespersonId: "1d204c69-9362-48cf-863c-56a0607fc1d0",
+    salespersonName: "<value>",
+    createdBy: "61b45875-468e-406c-bee8-a835d0be4c60",
+    voucherType: 90,
+    lineItems: [],
+    activeWarehouses: [],
+    pendingPreparationWarehouseId: "f3dcbe40-22ec-43be-b36e-c45ecdf840e6",
+    preparationGroups: [
       {
-        id: "01ac6f2c-64d3-40bb-bd85-2246c7b6071e",
-        lineNumber: 863915,
-        productId: "791d2cb8-b512-4291-b505-608c13cc9c4d",
-        productName: "<value>",
-        sku: "<value>",
-        orderedQuantity: 968205,
-        allocatedQuantity: 609680,
-        fulfilledQuantity: 356287,
-        invoicedQuantity: 665331,
-        cancelledQuantity: 535483,
-        unitPrice: 944750,
-        taxRateId: 854621,
-        discountAmount: 922421,
-        discountPercentage: 2279.57,
-        subtotal: 663458,
+        id: "271abc0d-9a55-412a-886c-3a6f84ae1caf",
+        status: "open",
+        warehouseId: "4b49799f-766d-48c0-873e-9a7d44da2658",
+        warehouseName: "<value>",
+        deliveryMethod: "local_delivery",
+        requestedAt: new Date("2025-08-02T03:17:07.184Z"),
+        startedAt: new Date("2026-09-29T04:26:25.255Z"),
+        closedAt: new Date("2024-05-10T03:20:26.834Z"),
+        cancelledAt: new Date("2025-12-24T20:49:06.023Z"),
+        notes: "<value>",
+        lines: [],
       },
     ],
-    activeWarehouses: [],
-    pendingPreparationWarehouseId: "73d3fbcf-c396-42e4-a3f0-d6891a37f27d",
     preparations: [],
     invoices: [],
   },
@@ -58,8 +66,8 @@ let value: ApiOrderWriteResponseData = {
 
 ## Fields
 
-| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `order`                                                                      | [models.ApiSharedObject1cf33bb430](../models/api-shared-object1cf33bb430.md) | :heavy_check_mark:                                                           | N/A                                                                          |
-| `idempotentReplay`                                                           | *boolean*                                                                    | :heavy_minus_sign:                                                           | N/A                                                                          |
-| `result`                                                                     | *any*                                                                        | :heavy_minus_sign:                                                           | N/A                                                                          |
+| Field                              | Type                               | Required                           | Description                        |
+| ---------------------------------- | ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| `order`                            | [models.Order](../models/order.md) | :heavy_check_mark:                 | N/A                                |
+| `idempotentReplay`                 | *boolean*                          | :heavy_minus_sign:                 | N/A                                |
+| `result`                           | *any*                              | :heavy_minus_sign:                 | N/A                                |

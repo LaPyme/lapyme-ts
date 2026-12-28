@@ -5,17 +5,71 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
+import { smartUnion } from "../types/smart-union.js";
 import {
-  ApiSharedObjectba6d1f3759,
-  ApiSharedObjectba6d1f3759$inboundSchema,
-} from "./api-shared-objectba6d1f3759.js";
+  ApiSharedEnum65e97ceeee,
+  ApiSharedEnum65e97ceeee$inboundSchema,
+} from "./api-shared-enum65e97ceeee.js";
+import {
+  ApiSharedEnumffb4886f2b,
+  ApiSharedEnumffb4886f2b$inboundSchema,
+} from "./api-shared-enumffb4886f2b.js";
+import {
+  ApiSharedObject31607d73d9,
+  ApiSharedObject31607d73d9$inboundSchema,
+} from "./api-shared-object31607d73d9.js";
+import {
+  ApiSharedObject3ffecb96dc,
+  ApiSharedObject3ffecb96dc$inboundSchema,
+} from "./api-shared-object3ffecb96dc.js";
+import {
+  ApiSharedObject98481b8c0e,
+  ApiSharedObject98481b8c0e$inboundSchema,
+} from "./api-shared-object98481b8c0e.js";
+import {
+  ApiSharedObjecte2feda08a4,
+  ApiSharedObjecte2feda08a4$inboundSchema,
+} from "./api-shared-objecte2feda08a4.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
+export type ApiCustomerPaymentDetailResponseExchangeRate = string | number;
+
+export type ApiCustomerPaymentDetailResponseCustomerPayment = {
+  id: string;
+  type: "customer";
+  status: ApiSharedEnum65e97ceeee;
+  contactId: string | null;
+  contactName: string | null;
+  paymentNumber: number | null;
+  formattedPaymentNumber: string | null;
+  paymentDate: string;
+  currency: ApiSharedEnumffb4886f2b;
+  settlementCurrency?: ApiSharedEnumffb4886f2b | null | undefined;
+  settlementTotalAmount?: number | null | undefined;
+  exchangeRate?: string | number | null | undefined;
+  totalAmount: number;
+  balance: number;
+  notes?: string | null | undefined;
+  createdAt: Date;
+  createdByName: string | null;
+  splits?: Array<ApiSharedObject98481b8c0e> | undefined;
+  applications?: Array<ApiSharedObject3ffecb96dc> | undefined;
+  creditApplications?: Array<ApiSharedObject3ffecb96dc> | undefined;
+  journalLineApplications?: Array<ApiSharedObject3ffecb96dc> | undefined;
+  advanceApplications?: Array<ApiSharedObject3ffecb96dc> | undefined;
+  /**
+   * Créditos manuales y otros créditos contables que aplicó la cobranza, sin notas de crédito ni anticipos.
+   */
+  otherCreditApplications?: Array<ApiSharedObject3ffecb96dc> | undefined;
+  withholdings?: Array<ApiSharedObject31607d73d9> | undefined;
+  attachments?: Array<ApiSharedObjecte2feda08a4> | undefined;
+};
+
 export type ApiCustomerPaymentDetailResponseData = {
-  customerPayment: ApiSharedObjectba6d1f3759;
+  customerPayment: ApiCustomerPaymentDetailResponseCustomerPayment;
 };
 
 export type ApiCustomerPaymentDetailResponse = {
@@ -24,18 +78,135 @@ export type ApiCustomerPaymentDetailResponse = {
 };
 
 /** @internal */
+export const ApiCustomerPaymentDetailResponseExchangeRate$inboundSchema:
+  z.ZodMiniType<ApiCustomerPaymentDetailResponseExchangeRate, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      smartUnion([types.string(), types.number()])
+    );
+
+export function apiCustomerPaymentDetailResponseExchangeRateFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  ApiCustomerPaymentDetailResponseExchangeRate,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      ApiCustomerPaymentDetailResponseExchangeRate$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'ApiCustomerPaymentDetailResponseExchangeRate' from JSON`,
+  );
+}
+
+/** @internal */
+export const ApiCustomerPaymentDetailResponseCustomerPayment$inboundSchema:
+  z.ZodMiniType<ApiCustomerPaymentDetailResponseCustomerPayment, unknown> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.pipe(
+        z.object({
+          id: types.string(),
+          type: types.literal("customer"),
+          status: ApiSharedEnum65e97ceeee$inboundSchema,
+          contact_id: types.nullable(types.string()),
+          contact_name: types.nullable(types.string()),
+          payment_number: types.nullable(types.number()),
+          formatted_payment_number: types.nullable(types.string()),
+          payment_date: types.string(),
+          currency: ApiSharedEnumffb4886f2b$inboundSchema,
+          settlement_currency: z.optional(
+            z.nullable(ApiSharedEnumffb4886f2b$inboundSchema),
+          ),
+          settlement_total_amount: z.optional(z.nullable(types.number())),
+          exchange_rate: z.optional(
+            z.nullable(smartUnion([types.string(), types.number()])),
+          ),
+          total_amount: types.number(),
+          balance: types.number(),
+          notes: z.optional(z.nullable(types.string())),
+          created_at: types.date(),
+          created_by_name: types.nullable(types.string()),
+          splits: types.optional(
+            z.array(ApiSharedObject98481b8c0e$inboundSchema),
+          ),
+          applications: types.optional(
+            z.array(ApiSharedObject3ffecb96dc$inboundSchema),
+          ),
+          credit_applications: types.optional(
+            z.array(ApiSharedObject3ffecb96dc$inboundSchema),
+          ),
+          journal_line_applications: types.optional(
+            z.array(ApiSharedObject3ffecb96dc$inboundSchema),
+          ),
+          advance_applications: types.optional(
+            z.array(ApiSharedObject3ffecb96dc$inboundSchema),
+          ),
+          other_credit_applications: types.optional(
+            z.array(ApiSharedObject3ffecb96dc$inboundSchema),
+          ),
+          withholdings: types.optional(
+            z.array(ApiSharedObject31607d73d9$inboundSchema),
+          ),
+          attachments: types.optional(
+            z.array(ApiSharedObjecte2feda08a4$inboundSchema),
+          ),
+        }),
+        z.transform((v) => {
+          return remap$(v, {
+            "contact_id": "contactId",
+            "contact_name": "contactName",
+            "payment_number": "paymentNumber",
+            "formatted_payment_number": "formattedPaymentNumber",
+            "payment_date": "paymentDate",
+            "settlement_currency": "settlementCurrency",
+            "settlement_total_amount": "settlementTotalAmount",
+            "exchange_rate": "exchangeRate",
+            "total_amount": "totalAmount",
+            "created_at": "createdAt",
+            "created_by_name": "createdByName",
+            "credit_applications": "creditApplications",
+            "journal_line_applications": "journalLineApplications",
+            "advance_applications": "advanceApplications",
+            "other_credit_applications": "otherCreditApplications",
+          });
+        }),
+      )
+    );
+
+export function apiCustomerPaymentDetailResponseCustomerPaymentFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  ApiCustomerPaymentDetailResponseCustomerPayment,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      ApiCustomerPaymentDetailResponseCustomerPayment$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'ApiCustomerPaymentDetailResponseCustomerPayment' from JSON`,
+  );
+}
+
+/** @internal */
 export const ApiCustomerPaymentDetailResponseData$inboundSchema: z.ZodMiniType<
   ApiCustomerPaymentDetailResponseData,
   unknown
-> = z.pipe(
-  z.object({
-    customer_payment: ApiSharedObjectba6d1f3759$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "customer_payment": "customerPayment",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      customer_payment: z.lazy(() =>
+        ApiCustomerPaymentDetailResponseCustomerPayment$inboundSchema
+      ),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "customer_payment": "customerPayment",
+      });
+    }),
+  )
 );
 
 export function apiCustomerPaymentDetailResponseDataFromJSON(
@@ -53,16 +224,18 @@ export function apiCustomerPaymentDetailResponseDataFromJSON(
 export const ApiCustomerPaymentDetailResponse$inboundSchema: z.ZodMiniType<
   ApiCustomerPaymentDetailResponse,
   unknown
-> = z.pipe(
-  z.object({
-    request_id: types.string(),
-    data: z.lazy(() => ApiCustomerPaymentDetailResponseData$inboundSchema),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "request_id": "requestId",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      request_id: types.string(),
+      data: z.lazy(() => ApiCustomerPaymentDetailResponseData$inboundSchema),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "request_id": "requestId",
+      });
+    }),
+  )
 );
 
 export function apiCustomerPaymentDetailResponseFromJSON(

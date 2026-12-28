@@ -1,0 +1,22 @@
+# Deduction
+
+## Example Usage
+
+```typescript
+import { Deduction } from "lapyme/models";
+
+let value: Deduction = {
+  deductionType: "other",
+  amount: 297533,
+};
+```
+
+## Fields
+
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `deductionType`                                                          | [models.ApiSharedEnumcb270639fc](../models/api-shared-enumcb270639fc.md) | :heavy_check_mark:                                                       | N/A                                                                      |
+| `taxKind`                                                                | [models.ApiSharedEnum78c05c0fb9](../models/api-shared-enum78c05c0fb9.md) | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `jurisdiction`                                                           | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `description`                                                            | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `amount`                                                                 | *number*                                                                 | :heavy_check_mark:                                                       | N/A                                                                      |
