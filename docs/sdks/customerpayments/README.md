@@ -11,7 +11,7 @@
 
 ## listCustomerPayments
 
-Lista cobranzas de clientes con búsqueda, filtro por fecha, estado y paginación por cursor.
+Listá las cobranzas de tus clientes por estado y rango de fechas. Buscá por cliente, número de cobranza o método de pago y paginá con un cursor.
 
 ### Example Usage
 
@@ -79,11 +79,12 @@ run();
 | errors.ApiErrorEnvelope   | 400, 401, 403             | application/json          |
 | errors.ApiErrorEnvelope   | 429                       | application/json          |
 | errors.ApiErrorEnvelope   | 500                       | application/json          |
+| errors.ApiErrorEnvelope   | 503                       | application/json          |
 | errors.LapymeDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## createCustomerPayment
 
-Registra una cobranza de cliente con uno o más métodos de pago, aplicaciones a ventas o cuenta corriente, retenciones y datos de cheque cuando corresponde.
+Registra una cobranza de cliente con uno o más métodos de pago, aplicaciones a ventas o cuenta corriente, retenciones y datos de cheque cuando corresponde. Para cobrar y aplicar una nota de crédito en la misma operación, enviá el importe cobrado en applications, las facturas que reciben el crédito en credit_target_applications y la nota de crédito en credit_note_applications. Reintentar con la misma Idempotency-Key y los mismos datos devuelve la cobranza original con idempotent_replay en true y no registra otra; reutilizar la clave con datos distintos devuelve 409 IDEMPOTENCY_CONFLICT. Ante un 503, reintentá con la misma clave.
 
 ### Example Usage
 
@@ -102,7 +103,7 @@ async function run() {
       customerId: "6c3bc874-5a0f-4681-9333-2cb3b1ae904e",
       pointOfSaleId: "4951289f-66e9-4bef-a8ed-fa5e1852a608",
       paymentDate: "<value>",
-      currency: "PES",
+      currency: "ARS",
       totalAmount: 164221,
       splits: [],
     },
@@ -135,7 +136,7 @@ async function run() {
       customerId: "6c3bc874-5a0f-4681-9333-2cb3b1ae904e",
       pointOfSaleId: "4951289f-66e9-4bef-a8ed-fa5e1852a608",
       paymentDate: "<value>",
-      currency: "PES",
+      currency: "ARS",
       totalAmount: 164221,
       splits: [],
     },
@@ -171,11 +172,12 @@ run();
 | errors.ApiErrorEnvelope   | 400, 401, 403, 409        | application/json          |
 | errors.ApiErrorEnvelope   | 429                       | application/json          |
 | errors.ApiErrorEnvelope   | 500                       | application/json          |
+| errors.ApiErrorEnvelope   | 503                       | application/json          |
 | errors.LapymeDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## getCustomerPayment
 
-Obtiene una cobranza de cliente por ID.
+Consultá el detalle de una cobranza por su ID en la API de La Pyme. Revisá el importe, el cliente, los medios de pago y las aplicaciones de la cobranza.
 
 ### Example Usage
 
@@ -247,6 +249,7 @@ run();
 | errors.ApiErrorEnvelope   | 400, 401, 403, 404        | application/json          |
 | errors.ApiErrorEnvelope   | 429                       | application/json          |
 | errors.ApiErrorEnvelope   | 500                       | application/json          |
+| errors.ApiErrorEnvelope   | 503                       | application/json          |
 | errors.LapymeDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## void
@@ -325,4 +328,5 @@ run();
 | errors.ApiErrorEnvelope   | 400, 401, 403, 404, 409   | application/json          |
 | errors.ApiErrorEnvelope   | 429                       | application/json          |
 | errors.ApiErrorEnvelope   | 500                       | application/json          |
+| errors.ApiErrorEnvelope   | 503                       | application/json          |
 | errors.LapymeDefaultError | 4XX, 5XX                  | \*/\*                     |
