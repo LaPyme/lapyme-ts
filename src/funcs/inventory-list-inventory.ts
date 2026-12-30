@@ -32,11 +32,11 @@ import { Result } from "../types/fp.js";
  * Consultar inventario por depósito
  *
  * @remarks
- * Devuelve el inventario de un depósito específico con filtros por categoría, tipo y cantidades.
+ * Devuelve el inventario de un depósito específico con filtros por categoría, tipo y cantidades. Con `below_minimum=true` devuelve los productos por debajo de su stock mínimo, con el stock de todos los depósitos y la cantidad sugerida para pedir, igual que Reponer. Esa lista necesita también el scope `purchase_orders:read` y un miembro que vea todos los depósitos.
  */
 export function inventoryListInventory(
   client: LapymeCore,
-  request: operations.ListApiInventoryRequest,
+  request?: operations.ListApiInventoryRequest | undefined,
   options?: RequestOptions,
 ): APIPromise<
   Result<
@@ -61,7 +61,7 @@ export function inventoryListInventory(
 
 async function $do(
   client: LapymeCore,
-  request: operations.ListApiInventoryRequest,
+  request?: operations.ListApiInventoryRequest | undefined,
   options?: RequestOptions,
 ): Promise<
   [
@@ -83,7 +83,10 @@ async function $do(
   const parsed = safeParse(
     request,
     (value) =>
-      z.parse(operations.ListApiInventoryRequest$outboundSchema, value),
+      z.parse(
+        z.optional(operations.ListApiInventoryRequest$outboundSchema),
+        value,
+      ),
     "Input validation failed",
   );
   if (!parsed.ok) {
@@ -95,29 +98,31 @@ async function $do(
   const path = pathToFunc("/api/v1/inventory")();
 
   const query = encodeFormQuery({
-    "available_amount": payload.available_amount,
-    "available_max": payload.available_max,
-    "available_min": payload.available_min,
-    "available_rule": payload.available_rule,
-    "category_ids": payload.category_ids,
-    "cursor": payload.cursor,
-    "incoming_amount": payload.incoming_amount,
-    "incoming_max": payload.incoming_max,
-    "incoming_min": payload.incoming_min,
-    "incoming_rule": payload.incoming_rule,
-    "limit": payload.limit,
-    "on_hand_amount": payload.on_hand_amount,
-    "on_hand_max": payload.on_hand_max,
-    "on_hand_min": payload.on_hand_min,
-    "on_hand_rule": payload.on_hand_rule,
-    "product_types": payload.product_types,
-    "query": payload.query,
-    "reserved_amount": payload.reserved_amount,
-    "reserved_max": payload.reserved_max,
-    "reserved_min": payload.reserved_min,
-    "reserved_rule": payload.reserved_rule,
-    "search": payload.search,
-    "warehouse_id": payload.warehouse_id,
+    "available_amount": payload?.available_amount,
+    "available_max": payload?.available_max,
+    "available_min": payload?.available_min,
+    "available_rule": payload?.available_rule,
+    "below_minimum": payload?.below_minimum,
+    "category_ids": payload?.category_ids,
+    "cursor": payload?.cursor,
+    "ids[]": payload?.["ids[]"],
+    "incoming_amount": payload?.incoming_amount,
+    "incoming_max": payload?.incoming_max,
+    "incoming_min": payload?.incoming_min,
+    "incoming_rule": payload?.incoming_rule,
+    "limit": payload?.limit,
+    "on_hand_amount": payload?.on_hand_amount,
+    "on_hand_max": payload?.on_hand_max,
+    "on_hand_min": payload?.on_hand_min,
+    "on_hand_rule": payload?.on_hand_rule,
+    "product_types": payload?.product_types,
+    "query": payload?.query,
+    "reserved_amount": payload?.reserved_amount,
+    "reserved_max": payload?.reserved_max,
+    "reserved_min": payload?.reserved_min,
+    "reserved_rule": payload?.reserved_rule,
+    "skus[]": payload?.["skus[]"],
+    "warehouse_id": payload?.warehouse_id,
   });
 
   const headers = new Headers(compactMap({
@@ -203,6 +208,7 @@ async function $do(
     M.jsonErr([400, 401, 403, 404], errors.ApiErrorEnvelope$inboundSchema),
     M.jsonErr(429, errors.ApiErrorEnvelope$inboundSchema, { hdrs: true }),
     M.jsonErr(500, errors.ApiErrorEnvelope$inboundSchema),
+    M.jsonErr(503, errors.ApiErrorEnvelope$inboundSchema, { hdrs: true }),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

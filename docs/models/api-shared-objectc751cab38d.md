@@ -1,0 +1,25 @@
+# ApiSharedObjectc751cab38d
+
+## Example Usage
+
+```typescript
+import { ApiSharedObjectc751cab38d } from "lapyme/models";
+
+let value: ApiSharedObjectc751cab38d = {
+  id: "<id>",
+  method: "<value>",
+  logisticType: "xd_drop_off",
+  labelAvailableOn: new Date("2026-04-22"),
+  dispatchBy: new Date("2025-02-04T13:21:36.542Z"),
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                    | Type                                                                                                                                                                     | Required                                                                                                                                                                 | Description                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`                                                                                                                                                                     | *string*                                                                                                                                                                 | :heavy_check_mark:                                                                                                                                                       | ID del envío en la plataforma.                                                                                                                                           |
+| `method`                                                                                                                                                                 | *string*                                                                                                                                                                 | :heavy_check_mark:                                                                                                                                                       | Nombre del método de envío tal como se guardó.                                                                                                                           |
+| `logisticType`                                                                                                                                                           | [models.ApiSharedEnumb34cc4d71c](../models/api-shared-enumb34cc4d71c.md)                                                                                                 | :heavy_check_mark:                                                                                                                                                       | Código logístico de Mercado Libre. Es null para Tiendanube o cuando el método no tiene un código conocido.                                                               |
+| `labelAvailableOn`                                                                                                                                                       | [Date](../types/rfcdate.md)                                                                                                                                              | :heavy_check_mark:                                                                                                                                                       | Primer día en que Mercado Libre permite imprimir la etiqueta. Es null si Mercado Libre no informó una fecha, y en Tiendanube.                                            |
+| `dispatchBy`                                                                                                                                                             | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)                                                                            | :heavy_check_mark:                                                                                                                                                       | Fecha y hora límite para despachar el paquete, según Mercado Libre. Es null en Full, en Tiendanube, en las ventas de la importación histórica o si no se pudo consultar. |

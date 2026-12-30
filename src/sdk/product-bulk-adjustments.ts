@@ -13,7 +13,7 @@ export class ProductBulkAdjustments extends ClientSDK {
    * Actualizar productos masivamente
    *
    * @remarks
-   * Aplica ajustes masivos de costo o precio base sobre una selección de productos.
+   * Aplica ajustes masivos de costo o precio base sobre una selección de productos. Con la credencial de un miembro (app conectada), target=cost también requiere que su rol tenga el permiso Ver costos. Las API keys de la organización no lo necesitan.
    */
   async create(
     request: operations.CreateApiProductBulkAdjustmentRequest,

@@ -12,7 +12,7 @@ let value: GetApiAccountingJournalEntryResponseBody = {};
 
 ## Fields
 
-| Field                                                       | Type                                                        | Required                                                    | Description                                                 |
-| ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
-| `requestId`                                                 | *string*                                                    | :heavy_minus_sign:                                          | N/A                                                         |
-| `data`                                                      | [models.ApiJournalEntry](../../models/api-journal-entry.md) | :heavy_minus_sign:                                          | N/A                                                         |
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `requestId`                                                              | *string*                                                                 | :heavy_minus_sign:                                                       | N/A                                                                      |
+| `data`                                                                   | [models.ApiJournalEntryDetail](../../models/api-journal-entry-detail.md) | :heavy_minus_sign:                                                       | N/A                                                                      |
