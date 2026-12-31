@@ -14,14 +14,17 @@ let value: ApiPaymentMethodDetailResponse = {
     icon: null,
     type: "bank_transfer",
     bankAccountId: "a543ada9-6803-4eab-bb56-cde7cdc459cd",
+    supplierSourceBankAccountId: "6c23ac39-1214-4804-a0dd-0dbbbf65f1a3",
+    postsSalesToBankAccount: true,
+    releaseDays: 787793,
     feePercentage: "<value>",
-    feeFixed: 779185,
-    requiresReference: true,
-    visibility: "sales",
-    isActive: false,
-    isDefault: false,
-    createdAt: new Date("2024-09-28T16:50:14.318Z"),
-    updatedAt: new Date("2025-09-12T20:54:03.880Z"),
+    feeFixed: 12235,
+    requiresReference: false,
+    visibility: "both",
+    isActive: true,
+    isDefault: true,
+    createdAt: new Date("2024-12-30T16:46:53.753Z"),
+    updatedAt: new Date("2024-04-17T15:24:31.590Z"),
   },
 };
 ```
@@ -31,4 +34,4 @@ let value: ApiPaymentMethodDetailResponse = {
 | Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `requestId`                                                                  | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
-| `data`                                                                       | [models.ApiSharedObjectbea6e6be70](../models/api-shared-objectbea6e6be70.md) | :heavy_check_mark:                                                           | N/A                                                                          |
+| `data`                                                                       | [models.ApiSharedObjectb90df1f339](../models/api-shared-objectb90df1f339.md) | :heavy_check_mark:                                                           | N/A                                                                          |
