@@ -32,7 +32,7 @@ import { Result } from "../types/fp.js";
  * Actualizar productos masivamente
  *
  * @remarks
- * Aplica ajustes masivos de costo o precio base sobre una selección de productos.
+ * Aplica ajustes masivos de costo o precio base sobre una selección de productos. Con la credencial de un miembro (app conectada), target=cost también requiere que su rol tenga el permiso Ver costos. Las API keys de la organización no lo necesitan.
  */
 export function productBulkAdjustmentsCreate(
   client: LapymeCore,
@@ -191,6 +191,7 @@ async function $do(
     M.jsonErr([400, 401, 403, 409], errors.ApiErrorEnvelope$inboundSchema),
     M.jsonErr(429, errors.ApiErrorEnvelope$inboundSchema, { hdrs: true }),
     M.jsonErr(500, errors.ApiErrorEnvelope$inboundSchema),
+    M.jsonErr(503, errors.ApiErrorEnvelope$inboundSchema, { hdrs: true }),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

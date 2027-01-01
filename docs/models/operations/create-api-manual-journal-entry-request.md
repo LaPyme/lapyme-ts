@@ -8,7 +8,7 @@ import { CreateApiManualJournalEntryRequest } from "lapyme/models/operations";
 let value: CreateApiManualJournalEntryRequest = {
   idempotencyKey: "<value>",
   body: {
-    occurredAt: new Date("2024-07-20"),
+    occurredAt: new Date("2025-07-20"),
     description: "furthermore slimy worthy uh-huh brr innocent clumsy gadzooks",
     lines: [],
   },

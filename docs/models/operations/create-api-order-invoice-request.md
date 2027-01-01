@@ -11,7 +11,7 @@ let value: CreateApiOrderInvoiceRequest = {
   body: {
     voucherType: 803989,
     pointOfSaleId: "e00eb137-7adb-4e4a-ba0b-31ebbeb11c98",
-    invoiceDate: new Date("2026-09-23"),
+    invoiceDate: new Date("2027-09-23"),
     lines: [],
   },
 };
