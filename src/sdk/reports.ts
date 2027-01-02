@@ -5,7 +5,6 @@
 
 import { reportsQuery } from "../funcs/reports-query.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
-import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
 
@@ -14,10 +13,10 @@ export class Reports extends ClientSDK {
    * Consultar reporte
    *
    * @remarks
-   * Ejecuta una consulta analítica agrupada sobre ventas, compras, pagos o inventario. El campo `source` determina qué dimensiones y métricas están disponibles.
+   * Ejecuta una consulta analítica agrupada sobre ventas, compras, pagos, inventario, tesorería, publicaciones de Mercado Libre o envíos. marketplace_listings y shipments requieren visibilidad de reportes de toda la empresa. marketplace_listings usa una instantánea sin período, en ARS, con permisos de costo vigentes. El campo `source` determina qué dimensiones y métricas están disponibles. Para los filtros de miembros `salesperson`, `cashier`, `created_by` y `assigned_salesperson`, enviá los IDs de usuario devueltos por GET /api/v1/members. El filtro `commissions.salesperson` también acepta IDs de membresía anteriores. La dimensión de respuesta de comisiones conserva los IDs de membresía. Las consultas de tesorería requieren además el scope `treasury:read`. Usá `response_mode=assistant` para resolución de nombres, períodos predefinidos, comparaciones y paginación compatibles con run_report. Con `response_mode=assistant` y una conexión de usuario, `organizations` lee las ventas de varias empresas de la misma cuenta en un solo reporte, sin las ventas entre ellas.
    */
   async query(
-    request: models.ReportRequest,
+    request: operations.QueryApiReportRequest,
     options?: RequestOptions,
   ): Promise<operations.QueryApiReportResponse> {
     return unwrapAsync(reportsQuery(
