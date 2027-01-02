@@ -12,46 +12,89 @@ let value: ApiProductDetailResponse = {
     name: "<value>",
     description: "fruitful fervently ramp meh",
     category: {
-      id: "266530ce-75cf-40a4-81e8-226c43eeb6d9",
+      id: "2d8f757f-880c-44ea-a2a2-181f028ad2c8",
       name: "<value>",
     },
     sku: "<value>",
+    supplierSku: "<value>",
     barcode: "<value>",
-    currency: "Trinidad and Tobago Dollar",
-    cost: 5023.57,
-    price: 9776.7,
+    imageUrl: "https://unselfish-tuba.biz",
+    currency: "CFA Franc BCEAO",
+    cost: 9910.27,
+    price: 8680.92,
+    markupPercentage: 6879.17,
     taxRate: {
-      id: 9545.45,
-      value: 8570.91,
+      id: 5953.74,
+      value: 2985.8,
     },
     defaultSupplier: {
-      id: "e2939b22-6734-418f-802e-69ca6e74fd88",
+      id: "1a0859f3-d6fb-4826-b911-99d39354733b",
       name: "<value>",
     },
-    productType: "service",
+    productType: "combo",
+    visibility: "sales",
+    availableInPos: true,
     isActive: true,
     organizationSlug: "<value>",
-    createdAt: new Date("2026-12-14T18:31:18.269Z"),
-    updatedAt: new Date("2025-07-12T03:29:39.613Z"),
+    createdAt: new Date("2026-09-08T11:35:29.992Z"),
+    updatedAt: new Date("2027-10-08T05:36:01.935Z"),
+    components: [
+      {
+        productId: "478b0e90-aa06-4fbe-928f-0ddf5869999b",
+        name: "<value>",
+        sku: "<value>",
+        quantity: 7539.54,
+      },
+    ],
+    tracking: "lot",
     object: "product",
-    variantGroupId: "80c4ea2a-2181-4f02-a8ad-2c884928ee3f",
+    variantGroupId: "f0534fde-5aab-42c7-8846-481a8278eead",
+    salePrice: 416954,
+    finalPrice: 648641,
+    tags: [
+      {
+        object: "tag",
+        id: "b6e29039-6b35-4a8c-8a83-53449182ecbb",
+        scope: "purchase",
+        name: "<value>",
+        slug: "<value>",
+        color: "violet",
+        description: "loftily lest design yuck darn into annex righteously",
+        archivedAt: new Date("2026-04-28T10:10:03.145Z"),
+        createdAt: new Date("2025-09-20T01:52:33.648Z"),
+        updatedAt: new Date("2027-12-13T22:51:41.064Z"),
+      },
+    ],
     variantOptions: {
       "key": "<value>",
       "key1": "<value>",
-      "key2": "<value>",
     },
-    isExempt: true,
+    isExempt: false,
+    minimumStock: 5640.74,
+    excludeFromReplenishment: false,
+    metafields: [
+      {
+        key: "<key>",
+        value: true,
+      },
+    ],
+    variantMetafields: [
+      {
+        key: "<key>",
+        value: true,
+      },
+    ],
     stockSummary: {
-      totalQuantity: 3450.16,
-      warehouseCount: 107596,
+      totalQuantity: 1039.97,
+      warehouseCount: 199204,
       byWarehouse: [
         {
-          warehouseId: "8355b424-e8f1-4b19-a424-22b1798decfe",
+          warehouseId: "b31e7a52-b0e8-4cdd-aa12-4dcd42695feb",
           warehouseName: "<value>",
-          quantity: 1678.21,
-          onHand: 2292.22,
-          reservedQuantity: 4791.26,
-          incomingQuantity: 4053.93,
+          quantity: 7545.32,
+          onHand: 7569.47,
+          reservedQuantity: 9473.33,
+          incomingQuantity: 4340.54,
         },
       ],
     },
@@ -61,7 +104,7 @@ let value: ApiProductDetailResponse = {
 
 ## Fields
 
-| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `requestId`                                                                  | *string*                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
-| `data`                                                                       | [models.ApiSharedObjectd371740910](../models/api-shared-objectd371740910.md) | :heavy_check_mark:                                                           | N/A                                                                          |
+| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `requestId`                                                                          | *string*                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `data`                                                                               | [models.ApiProductDetailResponseData](../models/api-product-detail-response-data.md) | :heavy_check_mark:                                                                   | N/A                                                                                  |
