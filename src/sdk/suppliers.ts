@@ -17,7 +17,7 @@ export class Suppliers extends ClientSDK {
    * Listar proveedores
    *
    * @remarks
-   * Devuelve una lista de proveedores de la organización. Permite buscar por nombre, CUIT o email.
+   * Listá los proveedores de tu organización en la API de La Pyme. Buscá por nombre, CUIT o correo electrónico, filtrá por estado y paginá con un cursor.
    */
   async list(
     request?: operations.ListApiSuppliersRequest | undefined,
@@ -34,7 +34,7 @@ export class Suppliers extends ClientSDK {
    * Crear proveedor
    *
    * @remarks
-   * Crea un proveedor para usarlo en compras, cuentas corrientes y reportes.
+   * Creá un proveedor en La Pyme para registrar compras y consultar su cuenta corriente. Enviá sus datos y una Idempotency-Key para evitar duplicados.
    */
   async createSupplier(
     request: operations.CreateApiSupplierRequest,
@@ -68,7 +68,7 @@ export class Suppliers extends ClientSDK {
    * Actualizar proveedor
    *
    * @remarks
-   * Actualiza los datos comerciales, fiscales y de contacto de un proveedor.
+   * Actualiza los datos comerciales, fiscales y de contacto de un proveedor. Si el proveedor también es cliente, cambiar el DNI o CUIT a uno que ya pertenece a otro cliente de la organización responde 409 CONFLICT.
    */
   async updateSupplier(
     request: operations.UpdateApiSupplierRequest,

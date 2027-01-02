@@ -5,17 +5,98 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdk-validation-error.js";
 import * as models from "../index.js";
+
+export const ListApiSalesField = {
+  Installments: "installments",
+  NextOpenInstallment: "nextOpenInstallment",
+  OverdueOpenTotal: "overdueOpenTotal",
+  BalanceAboveSchedule: "balanceAboveSchedule",
+  Id: "id",
+  InvoicePdf: "invoicePdf",
+  Document: "document",
+  Customer: "customer",
+  CustomerLocationId: "customerLocationId",
+  CustomerLocation: "customerLocation",
+  Amounts: "amounts",
+  Items: "items",
+  Payments: "payments",
+  Applications: "applications",
+  Fiscal: "fiscal",
+  Integration: "integration",
+  ReversesVoucher: "reversesVoucher",
+  Audit: "audit",
+  Tags: "tags",
+  Metafields: "metafields",
+} as const;
+export type ListApiSalesField = ClosedEnum<typeof ListApiSalesField>;
 
 export const PaymentStatus = {
   Paid: "paid",
   Owed: "owed",
 } as const;
 export type PaymentStatus = ClosedEnum<typeof PaymentStatus>;
+
+export const ListApiSalesVoucherType = {
+  One: "1",
+  Two: "2",
+  Three: "3",
+  Four: "4",
+  Five: "5",
+  Six: "6",
+  Seven: "7",
+  Eight: "8",
+  Nine: "9",
+  Ten: "10",
+  Eleven: "11",
+  Twelve: "12",
+  Thirteen: "13",
+  Fifteen: "15",
+  Seventeen: "17",
+  Eighteen: "18",
+  Nineteen: "19",
+  Twenty: "20",
+  TwentyOne: "21",
+  ThirtyFour: "34",
+  ThirtyFive: "35",
+  ThirtyNine: "39",
+  Forty: "40",
+  FortyNine: "49",
+  FiftyOne: "51",
+  FiftyTwo: "52",
+  FiftyThree: "53",
+  FiftyFour: "54",
+  Sixty: "60",
+  SixtyOne: "61",
+  SixtyThree: "63",
+  SixtyFour: "64",
+  SixtySix: "66",
+  EightyOne: "81",
+  Ninety: "90",
+  NinetyOne: "91",
+  NinetyFive: "95",
+  NinetyNine: "99",
+  OneHundred: "100",
+  OneHundredAndTwelve: "112",
+  TwoHundredAndOne: "201",
+  TwoHundredAndTwo: "202",
+  TwoHundredAndThree: "203",
+  TwoHundredAndSix: "206",
+  TwoHundredAndSeven: "207",
+  TwoHundredAndEight: "208",
+  TwoHundredAndEleven: "211",
+  TwoHundredAndTwelve: "212",
+  TwoHundredAndThirteen: "213",
+  OneThousandAndNinetyNine: "1099",
+  OneThousandAndNinety: "1090",
+} as const;
+export type ListApiSalesVoucherType = ClosedEnum<
+  typeof ListApiSalesVoucherType
+>;
 
 /**
  * Campo monetario a usar para min/max
@@ -33,9 +114,9 @@ export type ListApiSalesAmountAttribute = ClosedEnum<
 
 export type ListApiSalesRequest = {
   /**
-   * Comma-separated top-level sale sections to include. Omit for the endpoint default. List default: id, document, customer, amounts, reversesVoucher, integration, audit. Detail default: id, document, customer, amounts, items, payments, applications, fiscal, reversesVoucher, integration, audit.
+   * Comma-separated top-level sale sections to include. Omit for the list default: id, document, customer, customerLocationId, customerLocation, amounts, reversesVoucher, integration, audit, tags, metafields.
    */
-  fields?: Array<models.ApiSharedEnumd1f2fb458d> | undefined;
+  fields?: Array<ListApiSalesField> | undefined;
   /**
    * Valor de next_cursor recibido en la respuesta anterior
    */
@@ -45,13 +126,9 @@ export type ListApiSalesRequest = {
    */
   limit?: number | undefined;
   /**
-   * Texto de búsqueda por cliente, CUIT, número de comprobante o ID de integración
+   * Texto de búsqueda por cliente, CUIT, número de comprobante, ID de integración, producto, SKU, código de barras o variante
    */
   query?: string | undefined;
-  /**
-   * Alias de query
-   */
-  search?: string | undefined;
   /**
    * Filtra por cliente
    */
@@ -81,7 +158,7 @@ export type ListApiSalesRequest = {
    */
   registerIds?: Array<string> | undefined;
   /**
-   * IDs de vendedores. Puede repetirse o enviarse separada por comas.
+   * IDs de usuario devueltos por GET /api/v1/members. El parámetro puede repetirse o enviarse separado por comas.
    */
   sellerIds?: Array<string> | undefined;
   /**
@@ -93,9 +170,9 @@ export type ListApiSalesRequest = {
    */
   paymentStatuses?: Array<PaymentStatus> | undefined;
   /**
-   * Tipos de comprobante. Puede repetirse o enviarse separada por comas.
+   * Códigos de comprobante, por ejemplo 3 (Nota de Crédito A) o 95 (Nota de Crédito X). Puede repetirse o enviarse separada por comas.
    */
-  voucherTypes?: Array<string> | undefined;
+  voucherTypes?: Array<ListApiSalesVoucherType> | undefined;
   /**
    * Campo monetario a usar para min/max
    */
@@ -116,13 +193,23 @@ export type ListApiSalesResponse = {
 };
 
 /** @internal */
+export const ListApiSalesField$outboundSchema: z.ZodMiniEnum<
+  typeof ListApiSalesField
+> = /* @__PURE__ */ lazySchema$(() => z.enum(ListApiSalesField));
+
+/** @internal */
 export const PaymentStatus$outboundSchema: z.ZodMiniEnum<typeof PaymentStatus> =
-  z.enum(PaymentStatus);
+  /* @__PURE__ */ lazySchema$(() => z.enum(PaymentStatus));
+
+/** @internal */
+export const ListApiSalesVoucherType$outboundSchema: z.ZodMiniEnum<
+  typeof ListApiSalesVoucherType
+> = /* @__PURE__ */ lazySchema$(() => z.enum(ListApiSalesVoucherType));
 
 /** @internal */
 export const ListApiSalesAmountAttribute$outboundSchema: z.ZodMiniEnum<
   typeof ListApiSalesAmountAttribute
-> = z.enum(ListApiSalesAmountAttribute);
+> = /* @__PURE__ */ lazySchema$(() => z.enum(ListApiSalesAmountAttribute));
 
 /** @internal */
 export type ListApiSalesRequest$Outbound = {
@@ -130,7 +217,6 @@ export type ListApiSalesRequest$Outbound = {
   cursor?: string | undefined;
   limit: number;
   query?: string | undefined;
-  search?: string | undefined;
   customer_id?: string | undefined;
   date_from?: string | undefined;
   date_to?: string | undefined;
@@ -151,60 +237,61 @@ export type ListApiSalesRequest$Outbound = {
 export const ListApiSalesRequest$outboundSchema: z.ZodMiniType<
   ListApiSalesRequest$Outbound,
   ListApiSalesRequest
-> = z.pipe(
-  z.object({
-    fields: z.optional(z.array(models.ApiSharedEnumd1f2fb458d$outboundSchema)),
-    cursor: z.optional(z.string()),
-    limit: z._default(z.int(), 50),
-    query: z.optional(z.string()),
-    search: z.optional(z.string()),
-    customerId: z.optional(z.string()),
-    dateFrom: z.optional(z.pipe(
-      z.date(),
-      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    dateTo: z.optional(z.pipe(
-      z.date(),
-      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    dateAttribute: z._default(
-      models.ApiSharedEnume975a7c122$outboundSchema,
-      "invoiceDate",
-    ),
-    integrationSources: z.optional(z.array(z.string())),
-    pointOfSaleIds: z.optional(z.array(z.string())),
-    registerIds: z.optional(z.array(z.string())),
-    sellerIds: z.optional(z.array(z.string())),
-    invoiceStatuses: z.optional(
-      z.array(models.ApiSharedEnum9ac70a3316$outboundSchema),
-    ),
-    paymentStatuses: z.optional(z.array(PaymentStatus$outboundSchema)),
-    voucherTypes: z.optional(z.array(z.string())),
-    amountAttribute: z._default(
-      ListApiSalesAmountAttribute$outboundSchema,
-      "balance",
-    ),
-    minAmount: z.optional(z.int()),
-    maxAmount: z.optional(z.int()),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      customerId: "customer_id",
-      dateFrom: "date_from",
-      dateTo: "date_to",
-      dateAttribute: "date_attribute",
-      integrationSources: "integration_sources",
-      pointOfSaleIds: "point_of_sale_ids",
-      registerIds: "register_ids",
-      sellerIds: "seller_ids",
-      invoiceStatuses: "invoice_statuses",
-      paymentStatuses: "payment_statuses",
-      voucherTypes: "voucher_types",
-      amountAttribute: "amount_attribute",
-      minAmount: "min_amount",
-      maxAmount: "max_amount",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      fields: z.optional(z.array(ListApiSalesField$outboundSchema)),
+      cursor: z.optional(z.string()),
+      limit: z._default(z.int(), 50),
+      query: z.optional(z.string()),
+      customerId: z.optional(z.string()),
+      dateFrom: z.optional(z.pipe(
+        z.date(),
+        z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+      )),
+      dateTo: z.optional(z.pipe(
+        z.date(),
+        z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
+      )),
+      dateAttribute: z._default(
+        models.ApiSharedEnume975a7c122$outboundSchema,
+        "invoiceDate",
+      ),
+      integrationSources: z.optional(z.array(z.string())),
+      pointOfSaleIds: z.optional(z.array(z.string())),
+      registerIds: z.optional(z.array(z.string())),
+      sellerIds: z.optional(z.array(z.string())),
+      invoiceStatuses: z.optional(
+        z.array(models.ApiSharedEnum9ac70a3316$outboundSchema),
+      ),
+      paymentStatuses: z.optional(z.array(PaymentStatus$outboundSchema)),
+      voucherTypes: z.optional(z.array(ListApiSalesVoucherType$outboundSchema)),
+      amountAttribute: z._default(
+        ListApiSalesAmountAttribute$outboundSchema,
+        "balance",
+      ),
+      minAmount: z.optional(z.int()),
+      maxAmount: z.optional(z.int()),
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        customerId: "customer_id",
+        dateFrom: "date_from",
+        dateTo: "date_to",
+        dateAttribute: "date_attribute",
+        integrationSources: "integration_sources",
+        pointOfSaleIds: "point_of_sale_ids",
+        registerIds: "register_ids",
+        sellerIds: "seller_ids",
+        invoiceStatuses: "invoice_statuses",
+        paymentStatuses: "payment_statuses",
+        voucherTypes: "voucher_types",
+        amountAttribute: "amount_attribute",
+        minAmount: "min_amount",
+        maxAmount: "max_amount",
+      });
+    }),
+  )
 );
 
 export function listApiSalesRequestToJSON(
@@ -219,17 +306,19 @@ export function listApiSalesRequestToJSON(
 export const ListApiSalesResponse$inboundSchema: z.ZodMiniType<
   ListApiSalesResponse,
   unknown
-> = z.pipe(
-  z.object({
-    Headers: z._default(z.record(z.string(), z.array(z.string())), {}),
-    Result: models.ApiSaleListResponse$inboundSchema,
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      "Headers": "headers",
-      "Result": "result",
-    });
-  }),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.pipe(
+    z.object({
+      Headers: z._default(z.record(z.string(), z.array(z.string())), {}),
+      Result: models.ApiSaleListResponse$inboundSchema,
+    }),
+    z.transform((v) => {
+      return remap$(v, {
+        "Headers": "headers",
+        "Result": "result",
+      });
+    }),
+  )
 );
 
 export function listApiSalesResponseFromJSON(

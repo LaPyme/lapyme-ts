@@ -10,9 +10,8 @@ import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
-import { RequestOptions } from "../lib/sdks.js";
+import { encodePath, RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
-import { pathToFunc } from "../lib/url.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -32,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Facturar pedido
  *
  * @remarks
- * Factura líneas del pedido y requiere Idempotency-Key.
+ * Factura líneas del pedido y requiere Idempotency-Key. Con un comprobante fiscal, también pide el CAE a ARCA. Los comprobantes no fiscales (X y Comprobante del Exterior) no lo piden. result.invoice_status es issued con CAE, pending si ARCA todavía no lo emitió y not_required en comprobantes no fiscales; result.fiscal_notes indica el motivo cuando existe. Repetir la misma Idempotency-Key devuelve la venta guardada sin pedir otro CAE. Para reintentar una venta pendiente, usá POST /api/v1/sales/{sale_id}/invoice.
  */
 export function apiCreateAPIOrderInvoice(
   client: LapymeCore,
@@ -98,7 +97,14 @@ async function $do(
       charEncoding: "percent",
     }),
   };
-  const path = pathToFunc("/api/v1/orders/{order_id}/invoices")(pathParams);
+  const pathResult = encodePath(
+    "/api/v1/orders/{order_id}/invoices",
+    pathParams,
+  );
+  if (!pathResult.ok) {
+    return [pathResult, { status: "invalid" }];
+  }
+  const path = pathResult.value;
 
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
@@ -188,6 +194,7 @@ async function $do(
     M.jsonErr([400, 401, 403, 404, 409], errors.ApiErrorEnvelope$inboundSchema),
     M.jsonErr(429, errors.ApiErrorEnvelope$inboundSchema, { hdrs: true }),
     M.jsonErr(500, errors.ApiErrorEnvelope$inboundSchema),
+    M.jsonErr(503, errors.ApiErrorEnvelope$inboundSchema, { hdrs: true }),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

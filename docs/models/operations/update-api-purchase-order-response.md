@@ -1,0 +1,100 @@
+# UpdateApiPurchaseOrderResponse
+
+## Example Usage
+
+```typescript
+import { UpdateApiPurchaseOrderResponse } from "lapyme/models/operations";
+
+let value: UpdateApiPurchaseOrderResponse = {
+  headers: {
+    "key": [
+      "<value 1>",
+    ],
+    "key1": [],
+  },
+  result: {
+    requestId: "<id>",
+    data: {
+      purchaseOrder: {
+        object: "purchase_order",
+        id: "41d9088a-bdee-4956-87bb-8233fcf15924",
+        orderNumber: 901721,
+        formattedOrderNumber: "<value>",
+        status: "draft",
+        orderDate: new Date("2026-06-21"),
+        expectedDate: new Date("2026-06-13"),
+        currency: "Kyat",
+        locationId: "a45a7fd5-160a-41a7-baa2-5367b011b0b2",
+        supplier: {
+          id: "e2951002-ed78-4cdc-b6db-24bd753fe994",
+          name: "<value>",
+          description: "duh even woot furiously injunction whenever why boohoo",
+          email: "Hassie_Heaney@gmail.com",
+          phone: "1-752-890-8078",
+          taxIdType: "<value>",
+          taxId: "<id>",
+          taxCategory: "<value>",
+          paymentTermDays: 968466,
+          address: "850 Jaskolski Neck",
+          apartment: "<value>",
+          city: "Yasminestead",
+          province: "<value>",
+          postalCode: "67918",
+        },
+        warehouse: null,
+        createdAt: new Date("2025-08-08T23:08:45.103Z"),
+        tags: [
+          {
+            object: "tag",
+            id: "b6e29039-6b35-4a8c-8a83-53449182ecbb",
+            scope: "purchase",
+            name: "<value>",
+            slug: "<value>",
+            color: "violet",
+            description: "loftily lest design yuck darn into annex righteously",
+            archivedAt: new Date("2026-04-28T10:10:03.145Z"),
+            createdAt: new Date("2025-09-20T01:52:33.648Z"),
+            updatedAt: new Date("2027-12-13T22:51:41.064Z"),
+          },
+        ],
+        warehouseId: "deb4c168-14e2-4a0e-a9dc-52f10a367aa6",
+        notes: "<value>",
+        items: [
+          {
+            id: "4c8af6c2-da59-40f0-959c-84fb366f7818",
+            orderedQuantity: 1087.12,
+            receivedQuantity: 7342.63,
+            expectedUnitCost: 64228,
+            product: {
+              id: "44a55b6a-2fe8-41b8-ac36-bd90a3a4f4c6",
+              name: "<value>",
+              sku: "<value>",
+              supplierSku: "<value>",
+              productType: "combo",
+              variantOptions: {
+                "key": "<value>",
+              },
+              optionNames: [
+                "<value 1>",
+                "<value 2>",
+                "<value 3>",
+              ],
+            },
+          },
+        ],
+      },
+      idempotentReplay: false,
+    },
+    warnings: [
+      "<value 1>",
+    ],
+  },
+};
+```
+
+## Fields
+
+| Field                                                                                     | Type                                                                                      | Required                                                                                  | Description                                                                               |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `headers`                                                                                 | Record<string, *string*[]>                                                                | :heavy_check_mark:                                                                        | N/A                                                                                       |
+| `result`                                                                                  | [models.ApiPurchaseOrderWriteResponse](../../models/api-purchase-order-write-response.md) | :heavy_check_mark:                                                                        | N/A                                                                                       |
